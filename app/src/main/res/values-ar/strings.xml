@@ -34,7 +34,7 @@
   <string name="pref_liquid_glass_in_hdr_warning_message">يحوّل Liquid Glass فيديو HDR إلى SDR عبر TextureView وقد يستهلك بطارية أكثر. أوقفه لعرض HDR الحقيقي.</string>
   <string name="pref_liquid_glass_in_hdr_warning_confirm">التفعيل على أي حال</string>
   <string name="pref_appearance_system_font_title">استخدام خط النظام</string>
-  <string name="pref_appearance_system_font_summary">استخدام محرف نظام Android في mpvRx بدلًا من Google Sans</string>
+  <string name="pref_appearance_system_font_summary">استخدام محرف نظام Android في HEiXA PLAY بدلًا من Google Sans</string>
   <string name="pref_appearance_app_font_title">خط التطبيق</string>
   <string name="pref_appearance_app_font_summary">الحالي: %1$s</string>
   <string name="pref_appearance_app_font_summary_search">اختر الخط المدمج أو خط نظام Android أو خطًا قابلًا للتنزيل من Google Fonts</string>
@@ -54,7 +54,7 @@
   <string name="pref_appearance_ui_scale_title">مقياس واجهة التطبيق</string>
   <string name="pref_appearance_ui_scale_summary">تغيير مقياس واجهة التطبيق إلى %1$d٪. أعد تشغيل التطبيق لتطبيق التغييرات.</string>
   <string name="pref_appearance_ui_scale_restart_title">إعادة التشغيل مطلوبة</string>
-  <string name="pref_appearance_ui_scale_restart_message">أعد تشغيل mpvRx لتطبيق مقياس واجهة التطبيق الجديد %1$d٪.</string>
+  <string name="pref_appearance_ui_scale_restart_message">أعد تشغيل HEiXA PLAY لتطبيق مقياس واجهة التطبيق الجديد %1$d٪.</string>
   <string name="pref_appearance_ui_scale_restart_now">إعادة التشغيل الآن</string>
   <string name="pref_appearance_force_dark_player_buttons_background_title">استخدام خلفيات داكنة لأزرار المشغّل دائمًا</string>
   <string name="pref_appearance_force_dark_player_buttons_background_summary">إبقاء خلفيات أزرار التحكم في المشغّل داكنة في السمات الفاتحة والداكنة والتلقائية</string>
@@ -369,7 +369,7 @@
   <string name="pref_app_language_title">اللغة</string>
   <string name="pref_app_language_system_default">إعداد النظام الافتراضي</string>
   <string name="pref_app_language_restart_title">إعادة التشغيل مطلوبة</string>
-  <string name="pref_app_language_restart_message">أعد تشغيل mpvRx لتطبيق اللغة الجديدة.</string>
+  <string name="pref_app_language_restart_message">أعد تشغيل HEiXA PLAY لتطبيق اللغة الجديدة.</string>
   <string name="pref_app_language_restart_now">إعادة التشغيل الآن</string>
   <string name="pref_advanced_mpv_conf_storage_location">اختيار موقع تخزين الإعدادات</string>
   <string name="pref_advanced_mpv_conf">تحرير mpv.conf</string>
@@ -1402,7 +1402,7 @@
   <string name="ui_playlist_created_successfully">تم إنشاء قائمة التشغيل بنجاح</string>
   <string name="ui_why_do_i_see_this">لماذا أرى هذا؟</string>
   <string name="ui_why_this_permission_is_needed">لماذا يلزم هذا الإذن</string>
-  <string name="ui_mpvrx_needs_access_to_your_video_files_to_provide_its_core_funct">يحتاج mpvRx إلى الوصول إلى ملفات الفيديو لتوفير وظائفه الأساسية كمشغّل وسائط.</string>
+  <string name="ui_mpvrx_needs_access_to_your_video_files_to_provide_its_core_funct">يحتاج HEiXA PLAY إلى الوصول إلى ملفات الفيديو لتوفير وظائفه الأساسية كمشغّل وسائط.</string>
   <string name="ui_the_permission_is_used_exclusively_for">يُستخدم الإذن حصريًا من أجل:</string>
   <string name="ui_discovering_and_displaying_your_video_files_n_playing_media_cont">• اكتشاف ملفات الفيديو وعرضها
 • تشغيل محتوى الوسائط
@@ -1498,14 +1498,14 @@
   <string name="ui_privacy_policy">سياسة الخصوصية</string>
   <string name="ui_device_info">معلومات الجهاز</string>
   <string name="ui_buy_me_a_coffee">ادعمني بقهوة</string>
-  <string name="ui_if_you_enjoy_mpvrx_consider_supporting_its_development_every_bit">إذا أعجبك mpvRx، فكّر في دعم تطويره. كل مساهمة تساعد!</string>
+  <string name="ui_if_you_enjoy_mpvrx_consider_supporting_its_development_every_bit">إذا أعجبك HEiXA PLAY، فكّر في دعم تطويره. كل مساهمة تساعد!</string>
   <string name="ui_upi_id">معرّف UPI</string>
-  <string name="ui_panditritesh2001_okhdfcbank">panditritesh2001@okhdfcbank</string>
+  <string name="ui_panditritesh2001_okhdfcbank">sonaaar9n@okhdfcbank</string>
   <string name="ui_send_love">أرسل دعمك</string>
   <string name="ui_auto_check_for_updates">البحث التلقائي عن التحديثات</string>
   <string name="ui_check_on_startup">التحقق عند بدء التشغيل</string>
   <string name="ui_check_for_updates_now">البحث عن تحديثات الآن</string>
-  <string name="ui_core_open_source_dependencies_used_by_mpvrx">التبعيات الأساسية مفتوحة المصدر التي يستخدمها mpvRx.</string>
+  <string name="ui_core_open_source_dependencies_used_by_mpvrx">التبعيات الأساسية مفتوحة المصدر التي يستخدمها HEiXA PLAY.</string>
   <string name="ui_copy_upi_id">نسخ معرّف UPI</string>
   <string name="ui_already_using_latest_version">أنت تستخدم أحدث إصدار بالفعل</string>
   <string name="ui_no_upi_app_found">لم يتم العثور على تطبيق UPI</string>
@@ -1970,7 +1970,7 @@
   <string name="seerr_status_requested">مطلوب</string>
   <string name="seerr_approve">موافقة</string>
   <string name="seerr_decline">رفض</string>
-  <string name="seerr_play_in_jellyfin">تشغيل في mpvRx</string>
+  <string name="seerr_play_in_jellyfin">تشغيل في HEiXA PLAY</string>
   <string name="seerr_search_placeholder">البحث عن أفلام ومسلسلات في Seerr…</string>
   <string name="ui_release_channel">قناة الإصدار</string>
   <string name="ui_install_stable">تثبيت الإصدار المستقر</string>
@@ -2015,18 +2015,18 @@
   <string name="onboarding_all_set_desc">يمكنك تغيير الأذونات في أي وقت من إعدادات النظام.</string>
   <string name="onboarding_missing_permissions_title">غير ممنوحة</string>
   <string name="onboarding_missing_permissions_desc">يمكنك منحها لاحقًا عند الحاجة.</string>
-    <string name="play_store_welcome_title">مرحبًا بك في mpvRx</string>
+    <string name="play_store_welcome_title">مرحبًا بك في HEiXA PLAY</string>
     <string name="play_store_welcome_intro">يستخدم هذا الإصدار محرك التشغيل mpv ويتلقى التحديثات عبر Google Play.</string>
     <string name="play_store_welcome_github_title">الإصدار الكامل على GitHub</string>
     <string name="play_store_welcome_github_description">استكشف الإصدار المستقل مفتوح المصدر مع أدوات بث إضافية.</string>
     <string name="play_store_welcome_telegram_title">انضم إلى مجموعتنا على Telegram</string>
-    <string name="play_store_welcome_telegram_description">احصل على المساعدة وشارك ملاحظاتك وتابع جديد mpvRx.</string>
-    <string name="play_store_welcome_continue">المتابعة إلى mpvRx</string>
+    <string name="play_store_welcome_telegram_description">احصل على المساعدة وشارك ملاحظاتك وتابع جديد HEiXA PLAY.</string>
+    <string name="play_store_welcome_continue">المتابعة إلى HEiXA PLAY</string>
   <string name="storage_permission_needed_title">مطلوب إذن التخزين</string>
   <string name="storage_permission_needed_desc">امنح إذن التخزين لتصفح وتشغيل الوسائط.</string>
   <string name="storage_permission_grant">منح الإذن</string>
   <string name="pref_player_web_stream_links_title">فتح روابط مواقع البث</string>
-  <string name="pref_player_web_stream_links_summary">افتح روابط المواقع المدعومة في mpvRx. تبقى روابط الوسائط المباشرة متاحة عند الإيقاف.</string>
+  <string name="pref_player_web_stream_links_summary">افتح روابط المواقع المدعومة في HEiXA PLAY. تبقى روابط الوسائط المباشرة متاحة عند الإيقاف.</string>
 
   <string name="btn_label_scopes">النطاقات</string>
   <string name="scopes_title">النطاقات</string>
@@ -2167,7 +2167,7 @@
     <string name="notification_button_speed">سرعة التشغيل</string>
     <string name="notification_button_speed_value">سرعة التشغيل %1$s×</string>
     <string name="notification_quiet_channel_name">تشغيل صامت في الخلفية</string>
-    <string name="notification_quiet_channel_description">يظهر بدلًا من إشعار التشغيل الذي أوقفته في mpvRx أثناء تشغيل الوسائط في الخلفية. أوقفه هنا لإخفائه.</string>
+    <string name="notification_quiet_channel_description">يظهر بدلًا من إشعار التشغيل الذي أوقفته في HEiXA PLAY أثناء تشغيل الوسائط في الخلفية. أوقفه هنا لإخفائه.</string>
     <string name="notification_quiet_title">يجري التشغيل في الخلفية</string>
     <string name="pref_playback_notification_title">إشعار التشغيل</string>
     <string name="pref_playback_notification_summary">اختر الوسائط التي تعرضه والأزرار المجاورة لعناصر التحكم في التشغيل</string>
@@ -2501,7 +2501,7 @@
   <string name="watch_stats_reset_confirm">هل تريد إعادة ضبط كل إحصاءات التشغيل؟ سيُحتفظ بالسجل وحالة المشاهدة وقوائم التشغيل.</string>
   <string name="pref_debug_log_size_title">حد حجم السجل</string>
   <string name="pref_debug_log_size_summary">الاحتفاظ بما يصل إلى %1$d م.ب في عارض السجلات والتشخيصات المشتركة.</string>
-  <string name="onboarding_configuration_title">إعداد تخزين mpvRx</string>
+  <string name="onboarding_configuration_title">إعداد تخزين HEiXA PLAY</string>
   <string name="onboarding_configuration_desc">اختر مجلدًا للإعدادات والنسخ الاحتياطية والسكربتات والترجمات والتنزيلات.</string>
   <string name="onboarding_configuration_card_title">مجلد الإعدادات</string>
   <string name="onboarding_configuration_card_desc">اختر مجلد التهيئة. يستعيد الإعدادات من جذره أو من Backup.</string>
@@ -2633,9 +2633,9 @@
   <string name="hall_of_fame_tester_badge">مختبِر</string>
   <string name="hall_of_fame_show_section">إظهار</string>
   <string name="hall_of_fame_hide_section">إخفاء</string>
-  <string name="media_widget_name">تشغيل mpvRx</string>
+  <string name="media_widget_name">تشغيل HEiXA PLAY</string>
   <string name="media_widget_description">تحكم في تشغيل الصوت والفيديو</string>
-  <string name="media_widget_pill_name">شريط موسيقى mpvRx</string>
+  <string name="media_widget_pill_name">شريط موسيقى HEiXA PLAY</string>
   <string name="media_widget_pill_description">عناصر تحكم مصغرة لتشغيل الموسيقى</string>
   <string name="media_widget_empty">لا شيء قيد التشغيل</string>
   <string name="media_widget_audio">صوت</string>
@@ -2925,7 +2925,7 @@
   <string name="update_installing">جارٍ تثبيت التحديث…</string>
   <string name="update_approval_required">يحتاج Android إلى موافقتك لإكمال التثبيت. اضغط على تأكيد التثبيت.</string>
   <string name="update_confirm_install">تأكيد التثبيت</string>
-  <string name="update_install_complete">تم تثبيت التحديث. اضغط لفتح mpvRx.</string>
+  <string name="update_install_complete">تم تثبيت التحديث. اضغط لفتح HEiXA PLAY.</string>
   <string name="update_download_waiting">بانتظار الشبكة أو إعادة محاولة التنزيل…</string>
   <string name="pref_appearance_thumbnail_generator_title">مولّد الصور المصغرة</string>
   <string name="pref_thumbnail_generator_native">استخراج مباشر</string>
@@ -2967,14 +2967,14 @@
   <string name="jellyfin_open_trailer_error">لا يوجد تطبيق لفتح المقاطع الدعائية.</string>
   <string name="no_app_for_action">لا يوجد تطبيق على هذا الجهاز يمكنه فتح هذا.</string>
   <string name="tv_picker_file_exists">يوجد ملف بهذا الاسم بالفعل.</string>
-  <string name="tv_picker_no_access">لا يمكن لـ mpvRx الوصول إلى هذا الموقع.</string>
+  <string name="tv_picker_no_access">لا يمكن لـ HEiXA PLAY الوصول إلى هذا الموقع.</string>
     <string name="tv_picker_select_file">اختر ملفًا</string>
     <string name="tv_picker_up_one_level">مستوى واحد لأعلى</string>
     <string name="tv_picker_storage_locations">مواقع التخزين</string>
     <string name="tv_picker_close_search">إغلاق البحث</string>
     <string name="tv_picker_internal_storage">التخزين الداخلي</string>
     <string name="tv_picker_removable_storage">USB / تخزين قابل للإزالة (%1$s)</string>
-    <string name="tv_picker_app_storage">تخزين تطبيق mpvRx</string>
+    <string name="tv_picker_app_storage">تخزين تطبيق HEiXA PLAY</string>
   <string name="jellyfin_libraries">المكتبات</string>
   <string name="jellyfin_continue_watching">متابعة المشاهدة</string>
   <string name="jellyfin_latest_movies">أحدث الأفلام</string>
@@ -2982,7 +2982,7 @@
   <string name="jellyfin_top_picks">مختارات لك</string>
   <string name="jellyfin_top_picks_subtitle">الأكثر رواجًا على خادمك</string>
   <string name="jellyfin_music_subtitle">الألبومات والمقاطع</string>
-  <string name="jellyfin_connect_message">شغّل مكتبتك بفك الترميز عبر العتاد في mpvRx دون الحاجة إلى تحويل الترميز.</string>
+  <string name="jellyfin_connect_message">شغّل مكتبتك بفك الترميز عبر العتاد في HEiXA PLAY دون الحاجة إلى تحويل الترميز.</string>
   <string name="jellyfin_empty_folder_message">لا توجد وسائط في هذا المجلد بعد.</string>
   <string name="jellyfin_no_results_message">لا توجد نتائج مطابقة لـ ”%1$s“. جرّب عنوانًا أو فئة أخرى.</string>
   <string name="jellyfin_filter_all">الكل</string>
@@ -3141,7 +3141,7 @@
   <string name="motion_status_unsupported_build">لإصدار FongMi فقط</string>
   <string name="motion_status_unsupported_device">يتطلب Vulkan 1.2 ‏(Android 10+)</string>
   <string name="motion_status_needs_renderer">يتطلب GPU Next + Vulkan</string>
-  <string name="motion_status_unsupported_libmpv">غير متاح في هذا الإصدار من mpv. حدّث mpvRx.</string>
+  <string name="motion_status_unsupported_libmpv">غير متاح في هذا الإصدار من mpv. حدّث HEiXA PLAY.</string>
   <string name="motion_status_config_owned">محدد في ملف mpv.conf لديك</string>
   <string name="motion_status_renderer_restart">أعد فتح الفيديو لتطبيق التغيير</string>
   <string name="motion_status_needs_display_sync">يجب أن تكون قيمة video-sync في mpv.conf من النمط display-*</string>
@@ -3481,7 +3481,7 @@
   <string name="floating_lyrics_open_player">فتح المشغل</string>
   <string name="floating_lyrics_dock_left">نقل الكلمات العائمة إلى اليسار</string>
   <string name="floating_lyrics_dock_right">نقل الكلمات العائمة إلى اليمين</string>
-  <string name="floating_lyrics_dismiss">إخفاء حتى إعادة فتح mpvRx</string>
+  <string name="floating_lyrics_dismiss">إخفاء حتى إعادة فتح HEiXA PLAY</string>
   <string name="floating_lyrics_turn_off">إيقاف الكلمات العائمة</string>
   <string name="floating_lyrics_never">أبداً</string>
   <string name="toast_media_file_missing">هذا الملف لم يعد موجودًا؛ سيتم تحديث القائمة.</string>

@@ -417,7 +417,7 @@ object AboutScreen : ScrollableSettingsScreen {
                       SafeClipboard.copyPlainText(
                         context = context,
                         label = "mpvrx_upi_id",
-                        text = "panditritesh2001@okhdfcbank",
+                        text = "sonaaar9n@okhdfcbank",
                       )
                     }.padding(horizontal = 16.dp, vertical = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -460,7 +460,7 @@ object AboutScreen : ScrollableSettingsScreen {
                     val upiIntent =
                       Intent(
                         Intent.ACTION_VIEW,
-                        "upi://pay?pa=panditritesh2001@okhdfcbank&pn=Ritesh%20Pandit&cu=INR".toUri(),
+                        "upi://pay?pa=sonaaar9n@okhdfcbank&pn=Shivam%20Sony&cu=INR".toUri(),
                       )
                     context.startActivity(upiIntent)
                   } catch (_: Exception) {

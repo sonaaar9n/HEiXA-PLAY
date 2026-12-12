@@ -13,7 +13,7 @@
   <string name="generic_increase">Increase</string>
   <string name="generic_decrease">Decrease</string>
   <string name="generic_remove_from_favorites">Remove from favorites</string>
-  <string name="app_name" translatable="false">mpvRx</string>
+  <string name="app_name" translatable="false">HEiXA PLAY</string>
   <string name="generic_reset">Reset</string>
   <string name="generic_back">Back</string>
   <string name="generic_home">Home</string>
@@ -67,7 +67,7 @@
   <string name="pref_liquid_glass_highlight_width">Highlight width</string>
   <string name="pref_liquid_glass_highlight_blur">Highlight softness</string>
   <string name="pref_appearance_system_font_title">Use system font</string>
-  <string name="pref_appearance_system_font_summary">Use the Android system typeface across mpvRx instead of Google Sans</string>
+  <string name="pref_appearance_system_font_summary">Use the Android system typeface across HEiXA PLAY instead of Google Sans</string>
   <string name="pref_appearance_app_font_title">App font</string>
   <string name="pref_appearance_app_font_summary">Current: %1$s</string>
   <string name="pref_appearance_app_font_summary_search">Choose the built-in font, Android system font, or a downloadable Google Font</string>
@@ -87,7 +87,7 @@
   <string name="pref_appearance_ui_scale_title">App UI scale</string>
   <string name="pref_appearance_ui_scale_summary">Scale the app interface to %1$d%%. Restart the app to apply changes.</string>
   <string name="pref_appearance_ui_scale_restart_title">Restart required</string>
-  <string name="pref_appearance_ui_scale_restart_message">Restart mpvRx to apply the new app UI scale of %1$d%%.</string>
+  <string name="pref_appearance_ui_scale_restart_message">Restart HEiXA PLAY to apply the new app UI scale of %1$d%%.</string>
   <string name="pref_appearance_ui_scale_restart_now">Restart now</string>
   <string name="pref_appearance_force_dark_player_buttons_background_title">Always use dark button backgrounds</string>
   <string name="pref_appearance_force_dark_player_buttons_background_summary">Keep player control button backgrounds dark in light, dark, and automatic themes</string>
@@ -472,7 +472,7 @@
   <string name="pref_app_language_title">Language</string>
   <string name="pref_app_language_system_default">System default</string>
   <string name="pref_app_language_restart_title">Restart required</string>
-  <string name="pref_app_language_restart_message">Restart mpvRx to apply the new language.</string>
+  <string name="pref_app_language_restart_message">Restart HEiXA PLAY to apply the new language.</string>
   <string name="pref_app_language_restart_now">Restart now</string>
   <string name="pref_advanced_mpv_conf_storage_location">Pick configuration storage location</string>
   <string name="pref_advanced_mpv_conf">Edit mpv.conf</string>
@@ -701,7 +701,7 @@
   <string name="pref_ignore_audio_focus_title">Ignore audio focus</string>
   <string name="pref_ignore_audio_focus_summary">Keep audio and video playing alongside other apps without pausing or lowering volume</string>
   <string name="pref_audio_keep_on_task_removed_title">Keep music playing when removed from Recents</string>
-  <string name="pref_audio_keep_on_task_removed_summary">Music and audiobooks continue in the background after swiping mpvRx away from Recents. Videos still stop</string>
+  <string name="pref_audio_keep_on_task_removed_summary">Music and audiobooks continue in the background after swiping HEiXA PLAY away from Recents. Videos still stop</string>
   <string name="pref_video_background_playback_title">Video Player Background Playback</string>
   <string name="pref_video_background_playback_summary">Keep videos playing when you go Home, switch apps or turn off the screen. Long-press the background button in the player to do this once.</string>
   <string name="pref_video_background_on_back_title">Back keeps the video playing</string>
@@ -788,7 +788,7 @@
   <string name="notification_button_speed">Playback speed</string>
   <string name="notification_button_speed_value">Playback speed %1$s×</string>
   <string name="notification_quiet_channel_name">Silent background playback</string>
-  <string name="notification_quiet_channel_description">Shown instead of the playback notification you turned off in mpvRx while media plays in the background. Turn it off here to hide it.</string>
+  <string name="notification_quiet_channel_description">Shown instead of the playback notification you turned off in HEiXA PLAY while media plays in the background. Turn it off here to hide it.</string>
   <string name="notification_quiet_title">Playing in the background</string>
   <string name="pref_playback_notification_title">Playback notification</string>
   <string name="pref_playback_notification_summary">Choose which media shows it and the buttons beside its playback controls</string>
@@ -1198,7 +1198,7 @@
   <string name="motion_status_unsupported_build">FongMi build only</string>
   <string name="motion_status_unsupported_device">Needs Vulkan 1.2 (Android 10+)</string>
   <string name="motion_status_needs_renderer">Needs GPU Next + Vulkan</string>
-  <string name="motion_status_unsupported_libmpv">Not in this mpv build. Update mpvRx.</string>
+  <string name="motion_status_unsupported_libmpv">Not in this mpv build. Update HEiXA PLAY.</string>
   <string name="motion_status_config_owned">Set by your mpv.conf</string>
   <string name="motion_status_renderer_restart">Reopen the video to apply</string>
   <string name="motion_status_needs_display_sync">mpv.conf video-sync must be display-*</string>
@@ -1656,22 +1656,22 @@
   <string name="onboarding_all_set_desc">Change permissions anytime in system settings.</string>
   <string name="onboarding_missing_permissions_title">Not granted</string>
   <string name="onboarding_missing_permissions_desc">You can grant these later when needed.</string>
-  <string name="play_store_welcome_title">Welcome to mpvRx</string>
+  <string name="play_store_welcome_title">Welcome to HEiXA PLAY</string>
   <string name="play_store_welcome_intro">This edition uses the mpv playback engine and receives updates through Google Play.</string>
   <string name="play_store_welcome_github_title">Full edition on GitHub</string>
   <string name="play_store_welcome_github_description">Explore the separate open-source edition with additional streaming tools.</string>
   <string name="play_store_welcome_telegram_title">Join our Telegram group</string>
-  <string name="play_store_welcome_telegram_description">Get help, share feedback, and follow what’s new in mpvRx.</string>
-  <string name="play_store_welcome_continue">Continue to mpvRx</string>
+  <string name="play_store_welcome_telegram_description">Get help, share feedback, and follow what’s new in HEiXA PLAY.</string>
+  <string name="play_store_welcome_continue">Continue to HEiXA PLAY</string>
   <string name="storage_permission_needed_title">Storage access needed</string>
   <string name="storage_permission_needed_desc">Grant storage access to browse and play your media.</string>
   <string name="storage_permission_grant">Grant access</string>
   <string name="pref_player_web_stream_links_title">Open streaming site links</string>
-  <string name="pref_player_web_stream_links_summary">Open supported website links in mpvRx. Direct media links remain available when off.</string>
+  <string name="pref_player_web_stream_links_summary">Open supported website links in HEiXA PLAY. Direct media links remain available when off.</string>
   <string name="player_unknown_video">Unknown Video</string>
-  <string name="media_widget_name">mpvRx playback</string>
+  <string name="media_widget_name">HEiXA PLAY playback</string>
   <string name="media_widget_description">Control audio and video playback</string>
-  <string name="media_widget_pill_name">mpvRx music pill</string>
+  <string name="media_widget_pill_name">HEiXA PLAY music pill</string>
   <string name="media_widget_pill_description">Compact music playback controls</string>
   <string name="media_widget_empty">Nothing playing</string>
   <string name="media_widget_audio">Audio</string>
@@ -1939,10 +1939,10 @@
   <string name="ui_playlist_created_successfully">Playlist created successfully</string>
   <string name="ui_why_do_i_see_this">Why do I see this?</string>
   <string name="ui_why_this_permission_is_needed">Why this permission is needed</string>
-  <string name="ui_mpvrx_needs_access_to_your_video_files_to_provide_its_core_funct">mpvRx needs access to your video files to provide its core functionality as a media player.</string>
+  <string name="ui_mpvrx_needs_access_to_your_video_files_to_provide_its_core_funct">HEiXA PLAY needs access to your video files to provide its core functionality as a media player.</string>
   <string name="ui_the_permission_is_used_exclusively_for">The permission is used exclusively for:</string>
   <string name="ui_discovering_and_displaying_your_video_files_n_playing_media_cont">• Discovering and displaying your video files\n• Playing media content\n• Loading subtitle files</string>
-  <string name="ui_mpvrx_has_always_required_storage_access_permission_as_it_s_esse">Storage access lets mpvRx find media and subtitle files, including unindexed formats.</string>
+  <string name="ui_mpvrx_has_always_required_storage_access_permission_as_it_s_esse">Storage access lets HEiXA PLAY find media and subtitle files, including unindexed formats.</string>
   <string name="ui_however_due_to_a_change_in_security_policy_apps_built_for_androi">Android 11 and later require extra permission for full storage access.</string>
   <string name="ui_please_know_that_this_permission_is_only_used_for_the_auto_disco">Used only to find media and subtitles, not private app data.</string>
   <string name="ui_mpvrx_is_an_open_source_project_you_can_review_the_source_code_a">Review how permissions are used in our open-source code:</string>
@@ -2036,9 +2036,9 @@
   <string name="privacy_policy_url" translatable="false">https://mpvrx.vercel.app/docs/reference/privacy-and-permissions</string>
   <string name="ui_device_info">Device Info</string>
   <string name="ui_buy_me_a_coffee">Buy Me a Coffee</string>
-  <string name="ui_if_you_enjoy_mpvrx_consider_supporting_its_development_every_bit">If you enjoy mpvRx, consider supporting its development. Every bit helps!</string>
+  <string name="ui_if_you_enjoy_mpvrx_consider_supporting_its_development_every_bit">If you enjoy HEiXA PLAY, consider supporting its development. Every bit helps!</string>
   <string name="ui_upi_id">UPI ID</string>
-  <string name="ui_panditritesh2001_okhdfcbank">panditritesh2001@okhdfcbank</string>
+  <string name="ui_panditritesh2001_okhdfcbank">sonaaar9n@okhdfcbank</string>
   <string name="ui_send_love">Send Love</string>
   <string name="ui_auto_check_for_updates">Auto Check for Updates</string>
   <string name="ui_check_on_startup">Check on startup</string>
@@ -2052,7 +2052,7 @@
   <string name="update_size">Size</string>
   <string name="update_package">Package</string>
   <string name="update_unknown_size">Unknown size</string>
-  <string name="ui_core_open_source_dependencies_used_by_mpvrx">Core open source dependencies used by mpvRx.</string>
+  <string name="ui_core_open_source_dependencies_used_by_mpvrx">Core open source dependencies used by HEiXA PLAY.</string>
   <string name="ui_copy_upi_id">Copy UPI ID</string>
   <string name="ui_already_using_latest_version">Already using latest version</string>
   <string name="ui_no_upi_app_found">No UPI app found</string>
@@ -2540,7 +2540,7 @@
   <string name="seerr_status_blacklisted">Blacklisted</string>
   <string name="seerr_approve">Approve</string>
   <string name="seerr_decline">Decline</string>
-  <string name="seerr_play_in_jellyfin">Play in mpvRx</string>
+  <string name="seerr_play_in_jellyfin">Play in HEiXA PLAY</string>
   <string name="seerr_search_placeholder">Search Seerr for movies, shows…</string>
 
   <!-- Downloads -->
@@ -2990,7 +2990,7 @@
   <string name="watch_stats_reset_confirm">Reset all playback statistics? Your history, watched status and playlists will be kept.</string>
   <string name="pref_debug_log_size_title">Log size limit</string>
   <string name="pref_debug_log_size_summary">Keep up to %1$d MB in the log viewer and shared diagnostics.</string>
-  <string name="onboarding_configuration_title">Set up mpvRx storage</string>
+  <string name="onboarding_configuration_title">Set up HEiXA PLAY storage</string>
   <string name="onboarding_configuration_desc">Choose a folder for settings, backups, scripts, subtitles and downloads.</string>
   <string name="onboarding_configuration_card_title">Configuration folder</string>
   <string name="onboarding_configuration_card_desc">Choose a Configuration folder. Restores settings from its root or Backup.</string>
@@ -3226,7 +3226,7 @@
   <string name="update_installing">Installing update…</string>
   <string name="update_approval_required">Android needs your approval to finish installing. Tap Confirm installation.</string>
   <string name="update_confirm_install">Confirm installation</string>
-  <string name="update_install_complete">Update installed. Tap to open mpvRx.</string>
+  <string name="update_install_complete">Update installed. Tap to open HEiXA PLAY.</string>
   <string name="update_download_waiting">Waiting for the network or retrying the download…</string>
   <string name="tv_nav_settings">Settings</string>
   <string name="tv_move_up">Move up</string>
@@ -3263,14 +3263,14 @@
   <string name="jellyfin_open_trailer_error">No app is available to open trailers.</string>
   <string name="no_app_for_action">No app on this device can open this.</string>
   <string name="tv_picker_file_exists">A file with this name already exists.</string>
-  <string name="tv_picker_no_access">This location is not accessible to mpvRx.</string>
+  <string name="tv_picker_no_access">This location is not accessible to HEiXA PLAY.</string>
   <string name="tv_picker_select_file">Select a file</string>
   <string name="tv_picker_up_one_level">Up one level</string>
   <string name="tv_picker_storage_locations">Storage locations</string>
   <string name="tv_picker_close_search">Close search</string>
   <string name="tv_picker_internal_storage">Internal storage</string>
   <string name="tv_picker_removable_storage">USB / removable storage (%1$s)</string>
-  <string name="tv_picker_app_storage">mpvRx app storage</string>
+  <string name="tv_picker_app_storage">HEiXA PLAY app storage</string>
   <string name="jellyfin_libraries">Libraries</string>
   <string name="jellyfin_continue_watching">Continue watching</string>
   <string name="jellyfin_latest_movies">Latest movies</string>
@@ -3278,7 +3278,7 @@
   <string name="jellyfin_top_picks">Top picks for you</string>
   <string name="jellyfin_top_picks_subtitle">Popular and trending on your server</string>
   <string name="jellyfin_music_subtitle">Albums and tracks</string>
-  <string name="jellyfin_connect_message">Stream your library with mpvRx hardware decoding, no transcoding needed.</string>
+  <string name="jellyfin_connect_message">Stream your library with HEiXA PLAY hardware decoding, no transcoding needed.</string>
   <string name="jellyfin_empty_folder_message">There\'s no media in this folder yet.</string>
   <string name="jellyfin_no_results_message">Nothing matched “%1$s”. Try another title or category.</string>
   <string name="jellyfin_filter_all">All</string>
@@ -3445,7 +3445,7 @@
   <string name="floating_lyrics_open_player">Open player</string>
   <string name="floating_lyrics_dock_left">Move floating lyrics to the left</string>
   <string name="floating_lyrics_dock_right">Move floating lyrics to the right</string>
-  <string name="floating_lyrics_dismiss">Hide until mpvRx is reopened</string>
+  <string name="floating_lyrics_dismiss">Hide until HEiXA PLAY is reopened</string>
   <string name="floating_lyrics_turn_off">Turn off floating lyrics</string>
   <string name="floating_lyrics_never">Never</string>
   <string name="toast_media_file_missing">This file no longer exists; the list will refresh.</string>
