@@ -1,5 +1,16 @@
 # Changelog
 
+## HEiXA PLAY (based on mpvRx 3.3.0)
+
+HEiXA PLAY is a modified version of [mpvRx](https://github.com/Riteshp2001/mpvRx) by Riteshp2001 and contributors. Changes in this fork:
+
+- New app name, launcher icon, Android TV banner and README.
+- About screen shows Shivam Sony as developer; donation details replaced; funding links removed.
+- Repository links point to this repository.
+
+---
+
+
 These notes are written in plain English and focus on what changed for real use.
 
 ## 3.3.0 — Resonance

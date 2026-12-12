@@ -44,6 +44,7 @@ internal fun PlayStoreWelcomeDialog(onDismiss: () -> Unit) {
   val colors = MaterialTheme.colorScheme
   val githubUrl = stringResource(R.string.github_repo_url)
   val telegramUrl = stringResource(R.string.telegram_group_url)
+  val showTelegram = telegramUrl.isNotBlank()
   val continueFocus = rememberTvInitialFocusRequester()
 
   fun openLink(url: String) {
@@ -82,20 +83,22 @@ internal fun PlayStoreWelcomeDialog(onDismiss: () -> Unit) {
             title = stringResource(R.string.play_store_welcome_github_title),
             description = stringResource(R.string.play_store_welcome_github_description),
             icon = AppIcon(R.drawable.ic_github),
-            shape = rememberConnectedShape(0, 2, ConnectedLayout.Vertical),
+            shape = rememberConnectedShape(0, if (showTelegram) 2 else 1, ConnectedLayout.Vertical),
             containerColor = colors.primaryContainer,
             contentColor = colors.onPrimaryContainer,
             onClick = { openLink(githubUrl) },
           )
-          WelcomeLink(
-            title = stringResource(R.string.play_store_welcome_telegram_title),
-            description = stringResource(R.string.play_store_welcome_telegram_description),
-            icon = Icons.RoundedFilled.Person,
-            shape = rememberConnectedShape(1, 2, ConnectedLayout.Vertical),
-            containerColor = colors.tertiaryContainer,
-            contentColor = colors.onTertiaryContainer,
-            onClick = { openLink(telegramUrl) },
-          )
+          if (showTelegram) {
+            WelcomeLink(
+              title = stringResource(R.string.play_store_welcome_telegram_title),
+              description = stringResource(R.string.play_store_welcome_telegram_description),
+              icon = Icons.RoundedFilled.Person,
+              shape = rememberConnectedShape(1, 2, ConnectedLayout.Vertical),
+              containerColor = colors.tertiaryContainer,
+              contentColor = colors.onTertiaryContainer,
+              onClick = { openLink(telegramUrl) },
+            )
+          }
         }
       }
     },

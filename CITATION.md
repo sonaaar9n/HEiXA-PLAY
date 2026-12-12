@@ -1,5 +1,8 @@
 # Credits and citation information
 
+> **HEiXA PLAY** is a modified version of [mpvRx](https://github.com/Riteshp2001/mpvRx) by [Riteshp2001](https://github.com/Riteshp2001) and contributors, licensed under AGPL-3.0. All credits below belong to the original projects and authors and apply to HEiXA PLAY too. Modified by [Shivam Sony](https://github.com/sonaaar9n).
+
+
 mpvRx is part of an open-source media ecosystem. This page preserves the project's acknowledgments and links to the people and projects being credited.
 
 ## Citing mpvRx
