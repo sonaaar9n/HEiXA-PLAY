@@ -34,7 +34,7 @@
   <string name="pref_liquid_glass_in_hdr_warning_message">Liquid Glass 通过 TextureView 将 HDR 转为 SDR，可能增加耗电。关闭可恢复真正的 HDR。</string>
   <string name="pref_liquid_glass_in_hdr_warning_confirm">仍然启用</string>
   <string name="pref_appearance_system_font_title">使用系统字体</string>
-  <string name="pref_appearance_system_font_summary">在整个 mpvRx 中使用 Android 系统字体，而不是 Google Sans</string>
+  <string name="pref_appearance_system_font_summary">在整个 HEiXA PLAY 中使用 Android 系统字体，而不是 Google Sans</string>
   <string name="pref_appearance_app_font_title">应用字体</string>
   <string name="pref_appearance_app_font_summary">当前：%1$s</string>
   <string name="pref_appearance_app_font_summary_search">选择内置字体、Android 系统字体或可下载的 Google Font</string>
@@ -54,7 +54,7 @@
   <string name="pref_appearance_ui_scale_title">应用界面缩放</string>
   <string name="pref_appearance_ui_scale_summary">将应用界面缩放为 %1$d%%。重启应用以应用更改。</string>
   <string name="pref_appearance_ui_scale_restart_title">需要重启</string>
-  <string name="pref_appearance_ui_scale_restart_message">重启 mpvRx 以应用新的 %1$d%% 应用界面缩放。</string>
+  <string name="pref_appearance_ui_scale_restart_message">重启 HEiXA PLAY 以应用新的 %1$d%% 应用界面缩放。</string>
   <string name="pref_appearance_ui_scale_restart_now">立即重启</string>
   <string name="pref_appearance_force_dark_player_buttons_background_title">始终使用深色播放器按钮背景</string>
   <string name="pref_appearance_force_dark_player_buttons_background_summary">在浅色、深色和自动主题下始终保持播放器控制按钮为深色背景</string>
@@ -369,7 +369,7 @@
   <string name="pref_app_language_title">语言</string>
   <string name="pref_app_language_system_default">跟随系统</string>
   <string name="pref_app_language_restart_title">需要重启</string>
-  <string name="pref_app_language_restart_message">重启 mpvRx 以应用新语言。</string>
+  <string name="pref_app_language_restart_message">重启 HEiXA PLAY 以应用新语言。</string>
   <string name="pref_app_language_restart_now">立即重启</string>
   <string name="pref_advanced_mpv_conf_storage_location">选择配置存储位置</string>
   <string name="pref_advanced_mpv_conf">编辑 mpv.conf</string>
@@ -1374,12 +1374,12 @@
   <string name="ui_playlist_created_successfully">播放列表创建成功</string>
   <string name="ui_why_do_i_see_this">为什么会看到这个？</string>
   <string name="ui_why_this_permission_is_needed">为什么需要此权限</string>
-  <string name="ui_mpvrx_needs_access_to_your_video_files_to_provide_its_core_funct">mpvRx 需要访问您的视频文件，才能提供媒体播放器的核心功能。</string>
+  <string name="ui_mpvrx_needs_access_to_your_video_files_to_provide_its_core_funct">HEiXA PLAY 需要访问您的视频文件，才能提供媒体播放器的核心功能。</string>
   <string name="ui_the_permission_is_used_exclusively_for">此权限仅用于：</string>
   <string name="ui_discovering_and_displaying_your_video_files_n_playing_media_cont">• 查找并显示您的视频文件
 • 播放媒体内容
 • 加载字幕文件</string>
-  <string name="ui_mpvrx_has_always_required_storage_access_permission_as_it_s_esse">存储权限让 mpvRx 查找媒体和字幕文件，包括未索引的格式。</string>
+  <string name="ui_mpvrx_has_always_required_storage_access_permission_as_it_s_esse">存储权限让 HEiXA PLAY 查找媒体和字幕文件，包括未索引的格式。</string>
   <string name="ui_however_due_to_a_change_in_security_policy_apps_built_for_androi">Android 11 及以上版本需要额外权限才能访问全部存储。</string>
   <string name="ui_please_know_that_this_permission_is_only_used_for_the_auto_disco">仅用于查找媒体和字幕，不访问其他应用的私有数据。</string>
   <string name="ui_mpvrx_is_an_open_source_project_you_can_review_the_source_code_a">可在开源代码中查看权限的使用方式：</string>
@@ -1470,14 +1470,14 @@
   <string name="ui_privacy_policy">隐私政策</string>
   <string name="ui_device_info">设备信息</string>
   <string name="ui_buy_me_a_coffee">请我喝咖啡</string>
-  <string name="ui_if_you_enjoy_mpvrx_consider_supporting_its_development_every_bit">如果您喜欢 mpvRx，请考虑支持其开发。每一份支持都有帮助！</string>
+  <string name="ui_if_you_enjoy_mpvrx_consider_supporting_its_development_every_bit">如果您喜欢 HEiXA PLAY，请考虑支持其开发。每一份支持都有帮助！</string>
   <string name="ui_upi_id">UPI ID</string>
-  <string name="ui_panditritesh2001_okhdfcbank">panditritesh2001@okhdfcbank</string>
+  <string name="ui_panditritesh2001_okhdfcbank">sonaaar9n@okhdfcbank</string>
   <string name="ui_send_love">送出支持</string>
   <string name="ui_auto_check_for_updates">自动检查更新</string>
   <string name="ui_check_on_startup">启动时检查</string>
   <string name="ui_check_for_updates_now">立即检查更新</string>
-  <string name="ui_core_open_source_dependencies_used_by_mpvrx">mpvRx 使用的核心开源依赖项。</string>
+  <string name="ui_core_open_source_dependencies_used_by_mpvrx">HEiXA PLAY 使用的核心开源依赖项。</string>
   <string name="ui_copy_upi_id">复制 UPI ID</string>
   <string name="ui_already_using_latest_version">已是最新版本</string>
   <string name="ui_no_upi_app_found">未找到 UPI 应用</string>
@@ -1935,7 +1935,7 @@
   <string name="seerr_status_requested">已请求</string>
   <string name="seerr_approve">批准</string>
   <string name="seerr_decline">拒绝</string>
-  <string name="seerr_play_in_jellyfin">在 mpvRx 中播放</string>
+  <string name="seerr_play_in_jellyfin">在 HEiXA PLAY 中播放</string>
   <string name="seerr_search_placeholder">在 Seerr 中搜索电影、剧集…</string>
   <string name="ui_release_channel">发布渠道</string>
   <string name="ui_install_stable">安装稳定版</string>
@@ -1980,18 +1980,18 @@
   <string name="onboarding_all_set_desc">可随时在系统设置中更改权限。</string>
   <string name="onboarding_missing_permissions_title">未授予</string>
   <string name="onboarding_missing_permissions_desc">需要时可以稍后授予。</string>
-    <string name="play_store_welcome_title">欢迎使用 mpvRx</string>
+    <string name="play_store_welcome_title">欢迎使用 HEiXA PLAY</string>
     <string name="play_store_welcome_intro">此版本使用 mpv 播放引擎，并通过 Google Play 获取更新。</string>
     <string name="play_store_welcome_github_title">GitHub 上的完整版</string>
     <string name="play_store_welcome_github_description">探索独立的开源版本，提供更多流媒体工具。</string>
     <string name="play_store_welcome_telegram_title">加入我们的 Telegram 群组</string>
-    <string name="play_store_welcome_telegram_description">获取帮助、分享反馈并了解 mpvRx 的最新动态。</string>
-    <string name="play_store_welcome_continue">继续使用 mpvRx</string>
+    <string name="play_store_welcome_telegram_description">获取帮助、分享反馈并了解 HEiXA PLAY 的最新动态。</string>
+    <string name="play_store_welcome_continue">继续使用 HEiXA PLAY</string>
   <string name="storage_permission_needed_title">需要存储访问权限</string>
   <string name="storage_permission_needed_desc">授予存储访问权限以浏览和播放媒体。</string>
   <string name="storage_permission_grant">授予访问权限</string>
   <string name="pref_player_web_stream_links_title">打开流媒体网站链接</string>
-  <string name="pref_player_web_stream_links_summary">在 mpvRx 中打开支持的网站链接。关闭后仍可使用媒体直链。</string>
+  <string name="pref_player_web_stream_links_summary">在 HEiXA PLAY 中打开支持的网站链接。关闭后仍可使用媒体直链。</string>
 
   <string name="btn_label_scopes">示波器</string>
   <string name="scopes_title">示波器</string>
@@ -2131,7 +2131,7 @@
     <string name="notification_button_speed">播放速度</string>
     <string name="notification_button_speed_value">播放速度 %1$s×</string>
     <string name="notification_quiet_channel_name">静默后台播放</string>
-    <string name="notification_quiet_channel_description">当您在 mpvRx 中关闭播放通知后，媒体在后台播放时将显示此通知。在此处关闭即可隐藏。</string>
+    <string name="notification_quiet_channel_description">当您在 HEiXA PLAY 中关闭播放通知后，媒体在后台播放时将显示此通知。在此处关闭即可隐藏。</string>
     <string name="notification_quiet_title">正在后台播放</string>
     <string name="pref_playback_notification_title">播放通知</string>
     <string name="pref_playback_notification_summary">选择哪些媒体显示通知以及播放控件旁的按钮</string>
@@ -2439,7 +2439,7 @@
   <string name="watch_stats_reset_confirm">重置所有播放统计？历史记录、观看状态和播放列表将保留。</string>
   <string name="pref_debug_log_size_title">日志大小限制</string>
   <string name="pref_debug_log_size_summary">日志查看器和共享诊断最多保留 %1$d MB。</string>
-  <string name="onboarding_configuration_title">设置 mpvRx 存储</string>
+  <string name="onboarding_configuration_title">设置 HEiXA PLAY 存储</string>
   <string name="onboarding_configuration_desc">选择用于设置、备份、脚本、字幕和下载的文件夹。</string>
   <string name="onboarding_configuration_card_title">配置文件夹</string>
   <string name="onboarding_configuration_card_desc">选择配置文件夹，从其根目录或 Backup 中恢复设置。</string>
@@ -2556,9 +2556,9 @@
   <string name="hall_of_fame_tester_badge">测试者</string>
   <string name="hall_of_fame_show_section">显示</string>
   <string name="hall_of_fame_hide_section">隐藏</string>
-  <string name="media_widget_name">mpvRx 播放</string>
+  <string name="media_widget_name">HEiXA PLAY 播放</string>
   <string name="media_widget_description">控制音频和视频播放</string>
-  <string name="media_widget_pill_name">mpvRx 音乐胶囊</string>
+  <string name="media_widget_pill_name">HEiXA PLAY 音乐胶囊</string>
   <string name="media_widget_pill_description">小巧的音乐播放控件</string>
   <string name="media_widget_empty">未在播放</string>
   <string name="media_widget_audio">音频</string>
@@ -2805,7 +2805,7 @@
   <string name="update_installing">正在安装更新…</string>
   <string name="update_approval_required">Android 需要您确认才能完成安装。请点按“确认安装”。</string>
   <string name="update_confirm_install">确认安装</string>
-  <string name="update_install_complete">更新已安装。点按以打开 mpvRx。</string>
+  <string name="update_install_complete">更新已安装。点按以打开 HEiXA PLAY。</string>
   <string name="update_download_waiting">正在等待网络或重试下载…</string>
   <string name="pref_appearance_thumbnail_generator_title">缩略图生成方式</string>
   <string name="pref_thumbnail_generator_native">直接提取</string>
@@ -2847,14 +2847,14 @@
   <string name="jellyfin_open_trailer_error">没有可打开预告片的应用。</string>
   <string name="no_app_for_action">此设备上没有可以打开此项的应用。</string>
   <string name="tv_picker_file_exists">已存在同名文件。</string>
-  <string name="tv_picker_no_access">mpvRx 无法访问此位置。</string>
+  <string name="tv_picker_no_access">HEiXA PLAY 无法访问此位置。</string>
     <string name="tv_picker_select_file">选择文件</string>
     <string name="tv_picker_up_one_level">返回上一级</string>
     <string name="tv_picker_storage_locations">存储位置</string>
     <string name="tv_picker_close_search">关闭搜索</string>
     <string name="tv_picker_internal_storage">内部存储</string>
     <string name="tv_picker_removable_storage">USB / 可移动存储（%1$s）</string>
-    <string name="tv_picker_app_storage">mpvRx 应用存储</string>
+    <string name="tv_picker_app_storage">HEiXA PLAY 应用存储</string>
   <string name="jellyfin_libraries">媒体库</string>
   <string name="jellyfin_continue_watching">继续观看</string>
   <string name="jellyfin_latest_movies">最新电影</string>
@@ -2862,7 +2862,7 @@
   <string name="jellyfin_top_picks">为你精选</string>
   <string name="jellyfin_top_picks_subtitle">你服务器上的热门内容</string>
   <string name="jellyfin_music_subtitle">专辑和曲目</string>
-  <string name="jellyfin_connect_message">使用 mpvRx 硬件解码播放你的媒体库，无需转码。</string>
+  <string name="jellyfin_connect_message">使用 HEiXA PLAY 硬件解码播放你的媒体库，无需转码。</string>
   <string name="jellyfin_empty_folder_message">此文件夹中还没有媒体。</string>
   <string name="jellyfin_no_results_message">没有与“%1$s”匹配的结果。请尝试其他标题或类别。</string>
   <string name="jellyfin_filter_all">全部</string>
@@ -3021,7 +3021,7 @@
   <string name="motion_status_unsupported_build">仅支持 FongMi 版本</string>
   <string name="motion_status_unsupported_device">需要 Vulkan 1.2（Android 10+）</string>
   <string name="motion_status_needs_renderer">需要 GPU Next + Vulkan</string>
-  <string name="motion_status_unsupported_libmpv">此 mpv 版本不支持。请更新 mpvRx。</string>
+  <string name="motion_status_unsupported_libmpv">此 mpv 版本不支持。请更新 HEiXA PLAY。</string>
   <string name="motion_status_config_owned">由 mpv.conf 设置</string>
   <string name="motion_status_renderer_restart">重新打开视频以应用</string>
   <string name="motion_status_needs_display_sync">mpv.conf 中的 video-sync 必须为 display-*</string>
@@ -3357,7 +3357,7 @@
   <string name="floating_lyrics_open_player">打开播放器</string>
   <string name="floating_lyrics_dock_left">将悬浮歌词移至左侧</string>
   <string name="floating_lyrics_dock_right">将悬浮歌词移至右侧</string>
-  <string name="floating_lyrics_dismiss">隐藏到下次打开 mpvRx</string>
+  <string name="floating_lyrics_dismiss">隐藏到下次打开 HEiXA PLAY</string>
   <string name="floating_lyrics_turn_off">关闭悬浮歌词</string>
   <string name="floating_lyrics_never">不再显示</string>
   <string name="toast_media_file_missing">此文件已不存在，列表将刷新。</string>

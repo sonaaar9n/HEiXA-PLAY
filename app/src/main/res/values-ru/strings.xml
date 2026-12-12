@@ -34,7 +34,7 @@
   <string name="pref_liquid_glass_in_hdr_warning_message">Liquid Glass преобразует HDR в SDR через TextureView и может расходовать больше батареи. Отключите для настоящего HDR.</string>
   <string name="pref_liquid_glass_in_hdr_warning_confirm">Всё равно включить</string>
   <string name="pref_appearance_system_font_title">Использовать системный шрифт</string>
-  <string name="pref_appearance_system_font_summary">Использовать системный шрифт Android во всём mpvRx вместо Google Sans</string>
+  <string name="pref_appearance_system_font_summary">Использовать системный шрифт Android во всём HEiXA PLAY вместо Google Sans</string>
   <string name="pref_appearance_app_font_title">Шрифт приложения</string>
   <string name="pref_appearance_app_font_summary">Текущий: %1$s</string>
   <string name="pref_appearance_app_font_summary_search">Выберите встроенный шрифт, системный шрифт Android или загружаемый шрифт Google Fonts</string>
@@ -54,7 +54,7 @@
   <string name="pref_appearance_ui_scale_title">Масштаб интерфейса приложения</string>
   <string name="pref_appearance_ui_scale_summary">Масштабировать интерфейс приложения до %1$d%%. Перезапустите приложение для применения изменений.</string>
   <string name="pref_appearance_ui_scale_restart_title">Требуется перезапуск</string>
-  <string name="pref_appearance_ui_scale_restart_message">Перезапустите mpvRx, чтобы применить новый масштаб интерфейса %1$d%%.</string>
+  <string name="pref_appearance_ui_scale_restart_message">Перезапустите HEiXA PLAY, чтобы применить новый масштаб интерфейса %1$d%%.</string>
   <string name="pref_appearance_ui_scale_restart_now">Перезапустить сейчас</string>
   <string name="pref_appearance_force_dark_player_buttons_background_title">Всегда тёмный фон кнопок</string>
   <string name="pref_appearance_force_dark_player_buttons_background_summary">Сохранять тёмный фон кнопок управления плеером в светлой, тёмной и автоматической темах</string>
@@ -369,7 +369,7 @@
   <string name="pref_app_language_title">Язык</string>
   <string name="pref_app_language_system_default">Как в системе</string>
   <string name="pref_app_language_restart_title">Требуется перезапуск</string>
-  <string name="pref_app_language_restart_message">Перезапустите mpvRx, чтобы применить новый язык.</string>
+  <string name="pref_app_language_restart_message">Перезапустите HEiXA PLAY, чтобы применить новый язык.</string>
   <string name="pref_app_language_restart_now">Перезапустить сейчас</string>
   <string name="pref_advanced_mpv_conf_storage_location">Выбрать место хранения конфигурации</string>
   <string name="pref_advanced_mpv_conf">Изменить mpv.conf</string>
@@ -1380,7 +1380,7 @@
   <string name="ui_playlist_created_successfully">Плейлист успешно создан</string>
   <string name="ui_why_do_i_see_this">Почему я это вижу?</string>
   <string name="ui_why_this_permission_is_needed">Зачем нужно это разрешение</string>
-  <string name="ui_mpvrx_needs_access_to_your_video_files_to_provide_its_core_funct">mpvRx необходим доступ к видеофайлам для выполнения основных функций медиаплеера.</string>
+  <string name="ui_mpvrx_needs_access_to_your_video_files_to_provide_its_core_funct">HEiXA PLAY необходим доступ к видеофайлам для выполнения основных функций медиаплеера.</string>
   <string name="ui_the_permission_is_used_exclusively_for">Разрешение используется исключительно для:</string>
   <string name="ui_discovering_and_displaying_your_video_files_n_playing_media_cont">• Поиск и отображение видеофайлов
 • Воспроизведение медиаконтента
@@ -1476,14 +1476,14 @@
   <string name="ui_privacy_policy">Политика конфиденциальности</string>
   <string name="ui_device_info">Информация об устройстве</string>
   <string name="ui_buy_me_a_coffee">Угостить кофе</string>
-  <string name="ui_if_you_enjoy_mpvrx_consider_supporting_its_development_every_bit">Если вам нравится mpvRx, поддержите его разработку. Важна любая помощь!</string>
+  <string name="ui_if_you_enjoy_mpvrx_consider_supporting_its_development_every_bit">Если вам нравится HEiXA PLAY, поддержите его разработку. Важна любая помощь!</string>
   <string name="ui_upi_id">Идентификатор UPI</string>
-  <string name="ui_panditritesh2001_okhdfcbank">panditritesh2001@okhdfcbank</string>
+  <string name="ui_panditritesh2001_okhdfcbank">sonaaar9n@okhdfcbank</string>
   <string name="ui_send_love">Поддержать</string>
   <string name="ui_auto_check_for_updates">Автоматически проверять обновления</string>
   <string name="ui_check_on_startup">Проверять при запуске</string>
   <string name="ui_check_for_updates_now">Проверить обновления сейчас</string>
-  <string name="ui_core_open_source_dependencies_used_by_mpvrx">Основные зависимости с открытым исходным кодом, используемые mpvRx.</string>
+  <string name="ui_core_open_source_dependencies_used_by_mpvrx">Основные зависимости с открытым исходным кодом, используемые HEiXA PLAY.</string>
   <string name="ui_copy_upi_id">Копировать идентификатор UPI</string>
   <string name="ui_already_using_latest_version">Уже используется последняя версия</string>
   <string name="ui_no_upi_app_found">Приложение UPI не найдено</string>
@@ -1944,7 +1944,7 @@
   <string name="seerr_status_requested">Запрошено</string>
   <string name="seerr_approve">Одобрить</string>
   <string name="seerr_decline">Отклонить</string>
-  <string name="seerr_play_in_jellyfin">Смотреть в mpvRx</string>
+  <string name="seerr_play_in_jellyfin">Смотреть в HEiXA PLAY</string>
   <string name="seerr_search_placeholder">Поиск фильмов и сериалов в Seerr…</string>
   <string name="ui_release_channel">Канал обновлений</string>
   <string name="ui_install_stable">Установить стабильную версию</string>
@@ -1989,18 +1989,18 @@
   <string name="onboarding_all_set_desc">Разрешения можно изменить в любое время в настройках системы.</string>
   <string name="onboarding_missing_permissions_title">Не предоставлены</string>
   <string name="onboarding_missing_permissions_desc">Их можно предоставить позже при необходимости.</string>
-    <string name="play_store_welcome_title">Добро пожаловать в mpvRx</string>
+    <string name="play_store_welcome_title">Добро пожаловать в HEiXA PLAY</string>
     <string name="play_store_welcome_intro">Эта версия использует движок воспроизведения mpv и получает обновления через Google Play.</string>
     <string name="play_store_welcome_github_title">Полная версия на GitHub</string>
     <string name="play_store_welcome_github_description">Откройте для себя отдельную версию с открытым кодом и дополнительными инструментами для стриминга.</string>
     <string name="play_store_welcome_telegram_title">Присоединяйтесь к нашей группе в Telegram</string>
-    <string name="play_store_welcome_telegram_description">Получайте помощь, делитесь отзывами и следите за новинками mpvRx.</string>
-    <string name="play_store_welcome_continue">Перейти в mpvRx</string>
+    <string name="play_store_welcome_telegram_description">Получайте помощь, делитесь отзывами и следите за новинками HEiXA PLAY.</string>
+    <string name="play_store_welcome_continue">Перейти в HEiXA PLAY</string>
   <string name="storage_permission_needed_title">Нужен доступ к хранилищу</string>
   <string name="storage_permission_needed_desc">Предоставьте доступ к хранилищу, чтобы просматривать и воспроизводить медиа.</string>
   <string name="storage_permission_grant">Предоставить доступ</string>
   <string name="pref_player_web_stream_links_title">Открывать ссылки стриминговых сайтов</string>
-  <string name="pref_player_web_stream_links_summary">Открывать ссылки поддерживаемых сайтов в mpvRx. Прямые медиассылки работают и без этой опции.</string>
+  <string name="pref_player_web_stream_links_summary">Открывать ссылки поддерживаемых сайтов в HEiXA PLAY. Прямые медиассылки работают и без этой опции.</string>
 
   <string name="btn_label_scopes">Скопы</string>
   <string name="scopes_title">Скопы</string>
@@ -2141,7 +2141,7 @@
     <string name="notification_button_speed">Скорость воспроизведения</string>
     <string name="notification_button_speed_value">Скорость воспроизведения %1$s×</string>
     <string name="notification_quiet_channel_name">Тихое фоновое воспроизведение</string>
-    <string name="notification_quiet_channel_description">Показывается вместо уведомления о воспроизведении, которое вы отключили в mpvRx, пока медиа играет в фоне. Отключите здесь, чтобы скрыть его.</string>
+    <string name="notification_quiet_channel_description">Показывается вместо уведомления о воспроизведении, которое вы отключили в HEiXA PLAY, пока медиа играет в фоне. Отключите здесь, чтобы скрыть его.</string>
     <string name="notification_quiet_title">Воспроизведение в фоне</string>
     <string name="pref_playback_notification_title">Уведомление о воспроизведении</string>
     <string name="pref_playback_notification_summary">Выберите, для каких медиа его показывать и какие кнопки размещать рядом с элементами управления</string>
@@ -2471,7 +2471,7 @@
   <string name="watch_stats_reset_confirm">Сбросить всю статистику воспроизведения? История, статус просмотра и плейлисты будут сохранены.</string>
   <string name="pref_debug_log_size_title">Ограничение размера журналов</string>
   <string name="pref_debug_log_size_summary">Хранить до %1$d МБ в просмотрщике и общих диагностических данных.</string>
-  <string name="onboarding_configuration_title">Настройка хранилища mpvRx</string>
+  <string name="onboarding_configuration_title">Настройка хранилища HEiXA PLAY</string>
   <string name="onboarding_configuration_desc">Выберите папку для настроек, копий, скриптов, субтитров и загрузок.</string>
   <string name="onboarding_configuration_card_title">Папка конфигурации</string>
   <string name="onboarding_configuration_card_desc">Выберите папку конфигурации. Настройки восстановятся из её корня или Backup.</string>
@@ -2597,9 +2597,9 @@
   <string name="hall_of_fame_tester_badge">Тестировщик</string>
   <string name="hall_of_fame_show_section">Показать</string>
   <string name="hall_of_fame_hide_section">Скрыть</string>
-  <string name="media_widget_name">Воспроизведение mpvRx</string>
+  <string name="media_widget_name">Воспроизведение HEiXA PLAY</string>
   <string name="media_widget_description">Управление воспроизведением аудио и видео</string>
-  <string name="media_widget_pill_name">Музыкальная панель mpvRx</string>
+  <string name="media_widget_pill_name">Музыкальная панель HEiXA PLAY</string>
   <string name="media_widget_pill_description">Компактное управление воспроизведением музыки</string>
   <string name="media_widget_empty">Ничего не воспроизводится</string>
   <string name="media_widget_audio">Аудио</string>
@@ -2875,7 +2875,7 @@
   <string name="update_installing">Установка обновления…</string>
   <string name="update_approval_required">Android требуется ваше разрешение для завершения установки. Нажмите «Подтвердить установку».</string>
   <string name="update_confirm_install">Подтвердить установку</string>
-  <string name="update_install_complete">Обновление установлено. Нажмите, чтобы открыть mpvRx.</string>
+  <string name="update_install_complete">Обновление установлено. Нажмите, чтобы открыть HEiXA PLAY.</string>
   <string name="update_download_waiting">Ожидание сети или повторная попытка скачивания…</string>
   <string name="pref_appearance_thumbnail_generator_title">Способ создания миниатюр</string>
   <string name="pref_thumbnail_generator_native">Прямое извлечение</string>
@@ -2917,14 +2917,14 @@
   <string name="jellyfin_open_trailer_error">Нет приложения для открытия трейлеров.</string>
   <string name="no_app_for_action">На этом устройстве нет приложения, которое может это открыть.</string>
   <string name="tv_picker_file_exists">Файл с таким именем уже существует.</string>
-  <string name="tv_picker_no_access">У mpvRx нет доступа к этому расположению.</string>
+  <string name="tv_picker_no_access">У HEiXA PLAY нет доступа к этому расположению.</string>
     <string name="tv_picker_select_file">Выберите файл</string>
     <string name="tv_picker_up_one_level">На уровень выше</string>
     <string name="tv_picker_storage_locations">Хранилища</string>
     <string name="tv_picker_close_search">Закрыть поиск</string>
     <string name="tv_picker_internal_storage">Внутренняя память</string>
     <string name="tv_picker_removable_storage">USB / съёмный накопитель (%1$s)</string>
-    <string name="tv_picker_app_storage">Хранилище приложения mpvRx</string>
+    <string name="tv_picker_app_storage">Хранилище приложения HEiXA PLAY</string>
   <string name="jellyfin_libraries">Медиатеки</string>
   <string name="jellyfin_continue_watching">Продолжить просмотр</string>
   <string name="jellyfin_latest_movies">Новые фильмы</string>
@@ -2932,7 +2932,7 @@
   <string name="jellyfin_top_picks">Рекомендуем вам</string>
   <string name="jellyfin_top_picks_subtitle">Популярное на вашем сервере</string>
   <string name="jellyfin_music_subtitle">Альбомы и треки</string>
-  <string name="jellyfin_connect_message">Смотрите медиатеку с аппаратным декодированием mpvRx, без перекодирования.</string>
+  <string name="jellyfin_connect_message">Смотрите медиатеку с аппаратным декодированием HEiXA PLAY, без перекодирования.</string>
   <string name="jellyfin_empty_folder_message">В этой папке пока нет медиафайлов.</string>
   <string name="jellyfin_no_results_message">Ничего не найдено по запросу «%1$s». Попробуйте другое название или категорию.</string>
   <string name="jellyfin_filter_all">Все</string>
@@ -3089,7 +3089,7 @@
   <string name="motion_status_unsupported_build">Только для сборки FongMi</string>
   <string name="motion_status_unsupported_device">Требуется Vulkan 1.2 (Android 10+)</string>
   <string name="motion_status_needs_renderer">Требуется GPU Next + Vulkan</string>
-  <string name="motion_status_unsupported_libmpv">Недоступно в этой сборке mpv. Обновите mpvRx.</string>
+  <string name="motion_status_unsupported_libmpv">Недоступно в этой сборке mpv. Обновите HEiXA PLAY.</string>
   <string name="motion_status_config_owned">Задано в вашем mpv.conf</string>
   <string name="motion_status_renderer_restart">Откройте видео заново для применения</string>
   <string name="motion_status_needs_display_sync">В mpv.conf параметр video-sync должен иметь значение display-*</string>
@@ -3422,7 +3422,7 @@
   <string name="floating_lyrics_open_player">Открыть проигрыватель</string>
   <string name="floating_lyrics_dock_left">Переместить панель текста влево</string>
   <string name="floating_lyrics_dock_right">Переместить панель текста вправо</string>
-  <string name="floating_lyrics_dismiss">Скрыть до следующего открытия mpvRx</string>
+  <string name="floating_lyrics_dismiss">Скрыть до следующего открытия HEiXA PLAY</string>
   <string name="floating_lyrics_turn_off">Выключить плавающие тексты</string>
   <string name="floating_lyrics_never">Никогда</string>
   <string name="toast_media_file_missing">Этот файл больше не существует; список будет обновлён.</string>

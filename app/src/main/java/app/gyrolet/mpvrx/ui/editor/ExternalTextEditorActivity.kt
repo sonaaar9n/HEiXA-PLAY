@@ -253,8 +253,8 @@ private fun ExternalTextEditorScreen(
   if (showImport) {
     AlertDialog(
       onDismissRequest = { showImport = false },
-      title = { Text("Import $fileName into mpvRx?") },
-      text = { Text("This replaces the currently active $fileName configuration inside mpvRx.") },
+      title = { Text("Import $fileName into HEiXA PLAY?") },
+      text = { Text("This replaces the currently active $fileName configuration inside HEiXA PLAY.") },
       confirmButton = {
         TextButton(onClick = {
           showImport = false

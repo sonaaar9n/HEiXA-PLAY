@@ -637,7 +637,7 @@ object CodecCapabilitiesScreen : ScrollableSettingsScreen {
 
     val copyReportToClipboard: () -> Unit = {
       val sb = StringBuilder()
-      sb.appendLine("=== mpvRx Hardware vs Software Codec Diagnostics ===")
+      sb.appendLine("=== HEiXA PLAY Hardware vs Software Codec Diagnostics ===")
       sb.appendLine(
         "Device: ${Build.MANUFACTURER} ${Build.MODEL} (Android ${Build.VERSION.RELEASE}, API ${Build.VERSION.SDK_INT})",
       )

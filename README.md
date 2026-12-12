@@ -444,10 +444,10 @@ If you find mpvRx useful and would like to support its development, consider buy
 
 ### UPI
 
-`panditritesh2001@okhdfcbank`
+`sonaaar9n@okhdfcbank`
 
-<a href="upi://pay?pa=panditritesh2001@okhdfcbank&pn=Ritesh%20Pandit&cu=INR">
-  <img src="fastlane/metadata/android/en-US/images/upiqr-code.svg" width="250" height="250" alt="UPI QR Code">
+<a href="upi://pay?pa=sonaaar9n@okhdfcbank&pn=Shivam%20Sony&cu=INR">
+  <img src="fastlane/metadata/android/en-US/images/upi-qr.png" width="250" alt="UPI QR Code">
 </a>
 
 Scan with any UPI app (Google Pay, PhonePe, Paytm, BHIM)
