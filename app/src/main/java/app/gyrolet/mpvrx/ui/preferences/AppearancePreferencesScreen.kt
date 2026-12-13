@@ -355,6 +355,24 @@ object AppearancePreferencesScreen : ScrollableSettingsScreen {
                   )
 
                   PreferenceCard {
+                    DevicePreference(R.string.pref_app_icon_title) {
+                      ExpressivePreferenceItem {
+                        Preference(
+                          modifier = Modifier.settingsSearchTarget(R.string.pref_app_icon_title),
+                          title = { Text(stringResource(R.string.pref_app_icon_title)) },
+                          summary = {
+                            Text(
+                              stringResource(R.string.pref_app_icon_summary),
+                              color = MaterialTheme.colorScheme.outline,
+                            )
+                          },
+                          onClick = { backstack.navigateTo(AppIconPreferencesScreen) },
+                        )
+                      }
+
+                      PreferenceDivider()
+                    }
+
                     ExpressivePreferenceItem {
                       Preference(
                         title = { Text(stringResource(R.string.bg_pref_title)) },

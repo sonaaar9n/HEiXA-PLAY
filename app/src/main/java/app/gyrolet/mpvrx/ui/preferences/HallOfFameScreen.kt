@@ -202,6 +202,20 @@ object HallOfFameScreen : ScrollableSettingsScreen {
             item(key = "creators", span = { GridItemSpan(maxLineSpan) }) {
               Column(verticalArrangement = Arrangement.spacedBy(AppConnectedShapeTokens.spacing)) {
                 HallOfFameLeadCard(
+                  name = "Shivam Sony",
+                  handle = "sonaaar9n",
+                  tag = stringResource(R.string.hall_of_fame_heixa_developer),
+                  avatarUrl = "https://github.com/sonaaar9n.png?size=256",
+                  profileUrl = "https://github.com/sonaaar9n",
+                  brush =
+                    Brush.linearGradient(
+                      listOf(colors.tertiaryContainer, colors.surfaceContainerHigh),
+                    ),
+                  contentColor = colors.onTertiaryContainer,
+                  shape = rememberConnectedShape(0, 3, ConnectedLayout.Vertical),
+                  featured = true,
+                )
+                HallOfFameLeadCard(
                   name = "MarlboroAdvance",
                   handle = "marlboro-advance",
                   tag = stringResource(R.string.hall_of_fame_original_developer),
@@ -212,7 +226,7 @@ object HallOfFameScreen : ScrollableSettingsScreen {
                       listOf(colors.primaryContainer, colors.secondaryContainer.copy(alpha = 0.85f)),
                     ),
                   contentColor = colors.onPrimaryContainer,
-                  shape = rememberConnectedShape(0, 3, ConnectedLayout.Vertical),
+                  shape = rememberConnectedShape(1, 3, ConnectedLayout.Vertical),
                 )
                 HallOfFameLeadCard(
                   name = "Ritesh Pandit",
@@ -225,19 +239,6 @@ object HallOfFameScreen : ScrollableSettingsScreen {
                       listOf(colors.secondaryContainer.copy(alpha = 0.9f), colors.surfaceContainerHigh),
                     ),
                   contentColor = colors.onSecondaryContainer,
-                  shape = rememberConnectedShape(1, 3, ConnectedLayout.Vertical),
-                )
-                HallOfFameLeadCard(
-                  name = "Shivam Sony",
-                  handle = "sonaaar9n",
-                  tag = stringResource(R.string.hall_of_fame_heixa_developer),
-                  avatarUrl = "https://github.com/sonaaar9n.png?size=256",
-                  profileUrl = "https://github.com/sonaaar9n",
-                  brush =
-                    Brush.linearGradient(
-                      listOf(colors.tertiaryContainer, colors.surfaceContainerHigh),
-                    ),
-                  contentColor = colors.onTertiaryContainer,
                   shape = rememberConnectedShape(2, 3, ConnectedLayout.Vertical),
                 )
               }
@@ -973,6 +974,7 @@ private fun HallOfFameLeadCard(
   contentColor: Color,
   shape: Shape,
   modifier: Modifier = Modifier,
+  featured: Boolean = false,
 ) {
   Row(
     modifier =
@@ -982,18 +984,18 @@ private fun HallOfFameLeadCard(
         .background(brush)
         .border(BorderStroke(1.dp, contentColor.copy(alpha = 0.14f)), shape)
         .profileClickable(name, profileUrl)
-        .padding(horizontal = 14.dp, vertical = 16.dp),
+        .padding(horizontal = 14.dp, vertical = if (featured) 28.dp else 16.dp),
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(12.dp),
   ) {
-    AvatarWithRing(avatarUrl, size = 72.dp)
+    AvatarWithRing(avatarUrl, size = if (featured) 96.dp else 72.dp)
     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
       TagPill(tag, contentColor)
       Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
           text = name,
           modifier = Modifier.weight(1f, fill = false),
-          style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, fontWeight = FontWeight.Bold),
+          style = MaterialTheme.typography.titleMedium.copy(fontSize = if (featured) 24.sp else 18.sp, fontWeight = FontWeight.Bold),
           color = contentColor,
           maxLines = 2,
           overflow = TextOverflow.Ellipsis,
