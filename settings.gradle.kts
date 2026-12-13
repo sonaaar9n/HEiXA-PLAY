@@ -29,9 +29,9 @@ dependencyResolutionManagement {
       forRepository {
         ivy {
           name = "mpvlibGitHubReleases"
-          url = uri("https://github.com/Riteshp2001/mpvlibAndroid/releases/download")
+          url = uri("https://github.com/sonaaar9n/HEiXA-PLAY/releases/download")
           patternLayout {
-            artifact("v[revision]/[artifact]-[revision].[ext]")
+            artifact("mpvlib-v[revision]/[artifact]-[revision].[ext]")
           }
           metadataSources {
             artifact()
