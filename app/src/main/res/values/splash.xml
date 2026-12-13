@@ -3,23 +3,23 @@
 
     <!-- Native animated-vector splash; the animation never delays app launch. -->
     <style name="Theme.mpvrx.Splash" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_solid_purple_animated</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_heixa_foreground</item>
         <item name="windowSplashScreenAnimationDuration">420</item>
-        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenBackground">@color/heixa_icon_background</item>
         <item name="postSplashScreenTheme">@style/Theme.mpvrx</item>
     </style>
 
     <style name="Theme.mpvrx.PurpleSplash" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_purple_animated</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_heixa_foreground</item>
         <item name="windowSplashScreenAnimationDuration">420</item>
-        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenBackground">@color/heixa_icon_background</item>
         <item name="postSplashScreenTheme">@style/Theme.mpvrx</item>
     </style>
 
     <!-- Legacy launcher icon is preserved; both animations occupy matched safe-area bounds. -->
     <style name="Theme.mpvrx.ClassicSplash" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_classic_inset</item>
-        <item name="windowSplashScreenBackground">@color/splash_background_classic</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_heixa_foreground</item>
+        <item name="windowSplashScreenBackground">@color/heixa_icon_background</item>
         <item name="postSplashScreenTheme">@style/Theme.mpvrx</item>
     </style>
 </resources>
