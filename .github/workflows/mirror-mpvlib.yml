@@ -1,0 +1,50 @@
+# Copies the prebuilt mpvlib AARs from the upstream mpvlibAndroid release into a release of THIS
+# repository, so builds no longer depend on the upstream repository staying online.
+# Run it once: Actions > "Mirror mpvlib" > Run workflow.
+name: Mirror mpvlib
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: mpvlib version to mirror (must match mpvlib in gradle/libs.versions.toml)
+        required: true
+        default: "1.1.11"
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    name: Mirror mpvlib ${{ inputs.version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VERSION: ${{ inputs.version }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Download the upstream AARs
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Invalid version: $VERSION"; exit 1; }
+          mkdir assets
+          for artifact in mpvlib mpvlib-no-vulkan mpvlib-fongmi; do
+            curl -fL --retry 3 --retry-delay 5 \
+              -o "assets/${artifact}-${VERSION}.aar" \
+              "https://github.com/Riteshp2001/mpvlibAndroid/releases/download/v${VERSION}/${artifact}-${VERSION}.aar"
+          done
+          ls -l assets
+
+      - name: Publish the mirror release
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="mpvlib-v${VERSION}"
+          notes="Mirror of the prebuilt mpvlib ${VERSION} AARs from https://github.com/Riteshp2001/mpvlibAndroid (copyright and license belong to its authors). Used by the HEiXA PLAY build."
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" assets/* --clobber
+          else
+            gh release create "$tag" assets/* --title "mpvlib ${VERSION} (mirror)" --notes "$notes" --prerelease
+          fi

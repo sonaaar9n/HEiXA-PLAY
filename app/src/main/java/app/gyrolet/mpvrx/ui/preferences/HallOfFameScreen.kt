@@ -212,7 +212,7 @@ object HallOfFameScreen : ScrollableSettingsScreen {
                       listOf(colors.primaryContainer, colors.secondaryContainer.copy(alpha = 0.85f)),
                     ),
                   contentColor = colors.onPrimaryContainer,
-                  shape = rememberConnectedShape(0, 2, ConnectedLayout.Vertical),
+                  shape = rememberConnectedShape(0, 3, ConnectedLayout.Vertical),
                 )
                 HallOfFameLeadCard(
                   name = "Ritesh Pandit",
@@ -225,7 +225,20 @@ object HallOfFameScreen : ScrollableSettingsScreen {
                       listOf(colors.secondaryContainer.copy(alpha = 0.9f), colors.surfaceContainerHigh),
                     ),
                   contentColor = colors.onSecondaryContainer,
-                  shape = rememberConnectedShape(1, 2, ConnectedLayout.Vertical),
+                  shape = rememberConnectedShape(1, 3, ConnectedLayout.Vertical),
+                )
+                HallOfFameLeadCard(
+                  name = "Shivam Sony",
+                  handle = "sonaaar9n",
+                  tag = stringResource(R.string.hall_of_fame_heixa_developer),
+                  avatarUrl = "https://github.com/sonaaar9n.png?size=256",
+                  profileUrl = "https://github.com/sonaaar9n",
+                  brush =
+                    Brush.linearGradient(
+                      listOf(colors.tertiaryContainer, colors.surfaceContainerHigh),
+                    ),
+                  contentColor = colors.onTertiaryContainer,
+                  shape = rememberConnectedShape(2, 3, ConnectedLayout.Vertical),
                 )
               }
             }

@@ -427,35 +427,3 @@ jobs:
           if-no-files-found: error
           retention-days: 14
           compression-level: 0
-
-  deliver-update:
-    name: Send signed APKs to mpvRx-updates
-    needs: [prepare, build]
-    if: needs.prepare.outputs.ci_code != ''
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    environment: ci-update-publication
-    permissions:
-      contents: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
-      SOURCE_SHA: ${{ needs.prepare.outputs.source_sha }}
-      SOURCE_VERSION: ${{ needs.prepare.outputs.source_version }}
-      CI_UPDATE_CODE: ${{ needs.prepare.outputs.ci_code }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - uses: actions/download-artifact@v7
-        with:
-          pattern: app-*-release-*
-          merge-multiple: true
-          path: ci-apks
-
-      - name: Verify and deliver the CI build
-        env:
-          UPDATES_DEPLOY_KEY: ${{ secrets.UPDATES_DEPLOY_KEY }}
-        run: bash scripts/deliver-ci-update.sh
-
