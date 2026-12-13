@@ -315,6 +315,12 @@ open class MainActivity : AppCompatActivity() {
           }
         }
       }
+
+      // HEiXA launch animation: drawn last so it sits above the app until it finishes or is tapped.
+      var showLaunchAnimation by remember { mutableStateOf(playLaunchAnimation) }
+      if (showLaunchAnimation) {
+        HeixaLaunchAnimation(onFinished = { showLaunchAnimation = false })
+      }
     }
   }
 
@@ -693,11 +699,6 @@ open class MainActivity : AppCompatActivity() {
         if (onboardingCompleted && showWelcomeAfterSetup && typedBackstack.lastOrNull() == MainScreen) {
           PlayStoreWelcomeDialog(onDismiss = { showWelcomeAfterSetup = false })
         }
-      }
-
-      var showLaunchAnimation by remember { mutableStateOf(playLaunchAnimation) }
-      if (showLaunchAnimation) {
-        HeixaLaunchAnimation(onFinished = { showLaunchAnimation = false })
       }
 
       // One call site preserves sheet state across loading, selection, errors and completion.
