@@ -1957,8 +1957,6 @@
     <string name="play_store_welcome_intro">このエディションは mpv 再生エンジンを使用し、Google Play からアップデートを受け取ります。</string>
     <string name="play_store_welcome_github_title">GitHub のフルエディション</string>
     <string name="play_store_welcome_github_description">追加のストリーミングツールを備えた別のオープンソースエディションをご覧ください。</string>
-    <string name="play_store_welcome_telegram_title">Telegram グループに参加</string>
-    <string name="play_store_welcome_telegram_description">サポートを受けたり、フィードバックを共有したり、HEiXA PLAY の最新情報をチェックしたりできます。</string>
     <string name="play_store_welcome_continue">HEiXA PLAY を続ける</string>
   <string name="storage_permission_needed_title">ストレージアクセスが必要</string>
   <string name="storage_permission_needed_desc">メディアの閲覧と再生にはストレージアクセスを許可してください。</string>

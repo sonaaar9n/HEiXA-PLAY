@@ -95,63 +95,15 @@ private const val AVATAR_CACHE_TTL_MS = 72L * 60L * 60L * 1000L
 object HallOfFameScreen : ScrollableSettingsScreen {
   @Composable
   override fun Content() {
-    val repository = koinInject<GitHubContributorsRepository>()
     val backstack = LocalBackStack.current
     val uriHandler = LocalUriHandler.current
     val githubRepoUrl = stringResource(R.string.github_repo_url).trimEnd('/')
     var refreshRequest by remember { mutableIntStateOf(0) }
-    var contributors by remember { mutableStateOf(CreditsState<GitHubContributor>()) }
-    var active by remember { mutableStateOf(CreditsState<GitHubContributor>()) }
-    var community by remember { mutableStateOf(CreditsState<GitHubCommunityMember>()) }
 
-    LaunchedEffect(refreshRequest) {
-      contributors = contributors.copy(loading = true, failed = false)
-      active = active.copy(loading = true, failed = false)
-      community = community.copy(loading = true, failed = false)
-      launch {
-        repository
-          .contributors(forceRefresh = refreshRequest > 0)
-          .onSuccess { contributors = CreditsState(entries = it, loading = false) }
-          .onFailure { contributors = contributors.copy(loading = false, failed = true) }
-      }
-      launch {
-        repository
-          .activeContributors(forceRefresh = refreshRequest > 0)
-          .onSuccess { entries ->
-            active =
-              CreditsState(
-                entries = entries.filterNot { it.displayName.lowercase(Locale.ROOT) in leadLogins },
-                loading = false,
-              )
-          }.onFailure { active = active.copy(loading = false, failed = true) }
-      }
-      launch {
-        repository
-          .communityMembers(forceRefresh = refreshRequest > 0)
-          .onSuccess { entries ->
-            community =
-              CreditsState(
-                entries = entries.filterNot { it.login.lowercase(Locale.ROOT) in leadLogins },
-                loading = false,
-              )
-          }.onFailure { community = community.copy(loading = false, failed = true) }
-      }
-    }
-
-    val loading = contributors.loading || active.loading || community.loading
+    val loading = false
     val colors = MaterialTheme.colorScheme
-    val remainingActive =
-      active.copy(
-        entries = active.entries.filterNot { it.displayName.lowercase(Locale.ROOT) in featuredLogins },
-      )
-    val topReporters = community.entries.filter { it.issuesReported > 0 }.take(3)
 
     val gridState = rememberLazyGridState()
-    val scope = rememberCoroutineScope()
-    var showAll by rememberSaveable { mutableStateOf(false) }
-    // Grid index of the "All contributors" header, recorded while the grid content is built so
-    // "View All" can scroll straight to it.
-    val allHeaderIndex = remember { intArrayOf(0) }
     val showBack = LocalShowSettingsBackArrow.current
 
     Box(
@@ -245,130 +197,9 @@ object HallOfFameScreen : ScrollableSettingsScreen {
             }
             index++
 
-            item(key = "featured:header", span = { GridItemSpan(maxLineSpan) }) {
-              SectionHeader(
-                icon = { Icon(Icons.RoundedFilled.Star, null, Modifier.size(24.dp), tint = colors.primary) },
-                title = stringResource(R.string.hall_of_fame_featured_contributors),
-                subtitle = stringResource(R.string.hall_of_fame_featured_subtitle),
-                trailing = {
-                  ViewAllPill(
-                    onClick = {
-                      showAll = true
-                      scope.launch { gridState.animateScrollToItem(allHeaderIndex[0]) }
-                    },
-                  )
-                },
-              )
-            }
-            index++
-
-            item(key = "featured:profiles", span = { GridItemSpan(maxLineSpan) }) {
-              HallOfFameTopThree(featuredContributors) { contributor, tileModifier, shape ->
-                HallOfFameSpotlightCard(
-                  name = contributor.name,
-                  subtitle = "@${contributor.login}",
-                  badge = stringResource(R.string.hall_of_fame_contributor_badge),
-                  avatarUrl = "https://avatars.githubusercontent.com/u/${contributor.avatarId}?s=256",
-                  profileUrl = "https://github.com/${contributor.login}",
-                  modifier = tileModifier,
-                  shape = shape,
-                )
-              }
-            }
-            index++
-
-            index +=
-              creditsSection(
-                columns = gridColumns,
-                sectionKey = "active",
-                titleRes = R.string.hall_of_fame_active_title,
-                subtitleRes = R.string.hall_of_fame_active_period,
-                icon = { Icon(Icons.RoundedFilled.Bolt, null, Modifier.size(22.dp), tint = colors.primary) },
-                state = remainingActive,
-                itemKey = { it.profileUrl ?: it.displayName },
-                onRetry = { refreshRequest++ },
-                activityUrl = "$githubRepoUrl/commits",
-                groupedContent = { entries -> HallOfFameActiveBento(entries) },
-              ) { contributor, shape, tileModifier ->
-                HallOfFamePersonCard(
-                  modifier = tileModifier,
-                  shape = shape,
-                  name = contributor.displayName,
-                  details =
-                    pluralStringResource(
-                      R.plurals.hall_of_fame_commit_count,
-                      contributor.contributions,
-                      contributor.contributions,
-                    ),
-                  avatarUrl = contributor.avatarUrl,
-                  profileUrl = contributor.profileUrl,
-                )
-              }
-
-            index +=
-              creditsSection(
-                columns = gridColumns,
-                sectionKey = "community",
-                titleRes = R.string.hall_of_fame_feedback_title,
-                subtitleRes = R.string.hall_of_fame_feedback_summary,
-                icon = { Icon(Icons.RoundedFilled.BugReport, null, Modifier.size(24.dp), tint = colors.primary) },
-                state = community,
-                itemKey = { it.login },
-                onRetry = { refreshRequest++ },
-                activityUrl = "$githubRepoUrl/issues",
-                expressiveHeader = true,
-                highlightedKeys = topReporters.mapTo(mutableSetOf()) { it.login },
-                highlightedContent =
-                  if (topReporters.isEmpty()) {
-                    null
-                  } else {
-                    {
-                      HallOfFameExpressiveReporters(topReporters)
-                    }
-                  },
-              ) { member, shape, tileModifier ->
-                HallOfFamePersonCard(
-                  modifier = tileModifier,
-                  shape = shape,
-                  name = member.login,
-                  details = communityDetails(member),
-                  avatarUrl = member.avatarUrl,
-                  profileUrl = member.profileUrl,
-                )
-              }
-
-            allHeaderIndex[0] = index
-            creditsSection(
-              columns = gridColumns,
-              sectionKey = "all",
-              titleRes = R.string.hall_of_fame_all_title,
-              subtitleRes = R.string.hall_of_fame_all_period,
-              icon = { Icon(Icons.RoundedFilled.Person, null, Modifier.size(24.dp), tint = colors.primary) },
-              state = contributors,
-              itemKey = { it.profileUrl ?: "anonymous:${it.displayName}" },
-              onRetry = { refreshRequest++ },
-              activityUrl = "$githubRepoUrl/graphs/contributors",
-              expanded = showAll,
-              onToggleExpanded = { showAll = !showAll },
-            ) { contributor, shape, tileModifier ->
-              HallOfFamePersonCard(
-                modifier = tileModifier,
-                shape = shape,
-                name = contributor.displayName,
-                details =
-                  pluralStringResource(
-                    R.plurals.contributors_contribution_count,
-                    contributor.contributions,
-                    contributor.contributions,
-                  ),
-                avatarUrl = contributor.avatarUrl,
-                profileUrl = contributor.profileUrl,
-              )
-            }
-
             item(key = "github", span = { GridItemSpan(maxLineSpan) }) {
               TextButton(
-                onClick = { val _ = runCatching { uriHandler.openUri("$githubRepoUrl/graphs/contributors") } },
+                onClick = { val _ = runCatching { uriHandler.openUri(githubRepoUrl) } },
                 modifier = Modifier.fillMaxWidth(),
               ) {
                 Text(stringResource(R.string.hall_of_fame_view_github))

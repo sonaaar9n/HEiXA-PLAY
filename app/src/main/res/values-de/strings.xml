@@ -1969,8 +1969,6 @@ Bitte starten Sie die App neu, damit alle Änderungen wirksam werden.</string>
     <string name="play_store_welcome_intro">Diese Edition nutzt die mpv-Wiedergabe-Engine und erhält Updates über Google Play.</string>
     <string name="play_store_welcome_github_title">Vollversion auf GitHub</string>
     <string name="play_store_welcome_github_description">Entdecke die separate Open-Source-Edition mit zusätzlichen Streaming-Tools.</string>
-    <string name="play_store_welcome_telegram_title">Tritt unserer Telegram-Gruppe bei</string>
-    <string name="play_store_welcome_telegram_description">Hilfe erhalten, Feedback geben und Neuigkeiten zu HEiXA PLAY verfolgen.</string>
     <string name="play_store_welcome_continue">Weiter zu HEiXA PLAY</string>
   <string name="storage_permission_needed_title">Speicherzugriff erforderlich</string>
   <string name="storage_permission_needed_desc">Speicherzugriff gewähren, um Medien zu durchsuchen und abzuspielen.</string>

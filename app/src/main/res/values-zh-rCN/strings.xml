@@ -1984,8 +1984,6 @@
     <string name="play_store_welcome_intro">此版本使用 mpv 播放引擎，并通过 Google Play 获取更新。</string>
     <string name="play_store_welcome_github_title">GitHub 上的完整版</string>
     <string name="play_store_welcome_github_description">探索独立的开源版本，提供更多流媒体工具。</string>
-    <string name="play_store_welcome_telegram_title">加入我们的 Telegram 群组</string>
-    <string name="play_store_welcome_telegram_description">获取帮助、分享反馈并了解 HEiXA PLAY 的最新动态。</string>
     <string name="play_store_welcome_continue">继续使用 HEiXA PLAY</string>
   <string name="storage_permission_needed_title">需要存储访问权限</string>
   <string name="storage_permission_needed_desc">授予存储访问权限以浏览和播放媒体。</string>

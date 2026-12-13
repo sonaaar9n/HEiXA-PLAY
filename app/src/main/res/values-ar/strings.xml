@@ -2019,8 +2019,6 @@
     <string name="play_store_welcome_intro">يستخدم هذا الإصدار محرك التشغيل mpv ويتلقى التحديثات عبر Google Play.</string>
     <string name="play_store_welcome_github_title">الإصدار الكامل على GitHub</string>
     <string name="play_store_welcome_github_description">استكشف الإصدار المستقل مفتوح المصدر مع أدوات بث إضافية.</string>
-    <string name="play_store_welcome_telegram_title">انضم إلى مجموعتنا على Telegram</string>
-    <string name="play_store_welcome_telegram_description">احصل على المساعدة وشارك ملاحظاتك وتابع جديد HEiXA PLAY.</string>
     <string name="play_store_welcome_continue">المتابعة إلى HEiXA PLAY</string>
   <string name="storage_permission_needed_title">مطلوب إذن التخزين</string>
   <string name="storage_permission_needed_desc">امنح إذن التخزين لتصفح وتشغيل الوسائط.</string>

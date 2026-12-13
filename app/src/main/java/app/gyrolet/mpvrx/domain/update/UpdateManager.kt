@@ -185,7 +185,7 @@ class UpdateManager(
   private fun selectBestApkAsset(assets: List<Asset>): Asset? {
     val compatibleAssets =
       assets.filter { asset ->
-        asset.name.startsWith("mpvRx-", ignoreCase = true) &&
+        asset.name.startsWith("HEiXA-PLAY-", ignoreCase = true) &&
           asset.name.endsWith(".apk", ignoreCase = true) &&
           asset.name.matchesApkVariant(BuildConfig.UPDATE_APK_VARIANT)
       }
@@ -397,7 +397,7 @@ class UpdateManager(
   private fun pruneOtherDownloads(keep: Set<String>) {
     File(context.externalCacheDir ?: context.cacheDir, "updates").listFiles()?.forEach { file ->
       val isUpdateDownload =
-        file.name.startsWith("mpvRx-", ignoreCase = true) &&
+        file.name.startsWith("HEiXA-PLAY-", ignoreCase = true) &&
           (file.name.endsWith(".apk") || file.name.endsWith(PART_SUFFIX))
       if (isUpdateDownload && file.name !in keep) file.delete()
     }
@@ -437,7 +437,8 @@ class UpdateManager(
 
   internal companion object {
     const val CI_UPDATES_KEY = "ci_updates"
-    val supportsCiUpdates: Boolean get() = BuildConfig.ENABLE_UPDATE_FEATURE && !BuildConfig.DEBUG
+    // HEiXA PLAY ships stable GitHub releases only; there is no CI/beta channel.
+    val supportsCiUpdates: Boolean get() = false
 
     fun usesCiUpdates(context: Context): Boolean =
       supportsCiUpdates &&
@@ -445,9 +446,9 @@ class UpdateManager(
           .getSharedPreferences("mpvrx_prefs", Context.MODE_PRIVATE)
           .getBoolean(CI_UPDATES_KEY, BuildConfig.CI_STABLE_VERSION.isNotEmpty())
 
-    const val STABLE_RELEASE_URL = "https://api.github.com/repos/Riteshp2001/mpvRx/releases/latest"
-    const val CI_RELEASE_URL = "https://api.github.com/repos/Riteshp2001/mpvRx-updates/releases/latest"
-    const val CI_ASSET_URL = "https://github.com/Riteshp2001/mpvRx-updates/releases/download"
+    const val STABLE_RELEASE_URL = "https://api.github.com/repos/sonaaar9n/HEiXA-PLAY/releases/latest"
+    const val CI_RELEASE_URL = "https://api.github.com/repos/sonaaar9n/HEiXA-PLAY/releases/latest"
+    const val CI_ASSET_URL = "https://github.com/sonaaar9n/HEiXA-PLAY/releases/download"
     const val IGNORED_VERSION_KEY = "ignored_version_stable"
     const val IGNORED_CI_VERSION_KEY = "ignored_version_ci"
     const val LEGACY_IGNORED_VERSION_KEY = "ignored_version"

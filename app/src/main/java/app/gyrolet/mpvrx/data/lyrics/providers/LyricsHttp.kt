@@ -47,7 +47,7 @@ internal val lyricsJson =
     isLenient = true
   }
 
-internal val LYRICS_AGENT = "mpvRx/${BuildConfig.VERSION_NAME} (https://github.com/Riteshp2001/mpvRx)"
+internal val LYRICS_AGENT = "HEiXA-PLAY/${BuildConfig.VERSION_NAME} (https://github.com/sonaaar9n/HEiXA-PLAY)"
 
 private const val TIMEOUT_SECONDS = 6L
 

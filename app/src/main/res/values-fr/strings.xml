@@ -1969,8 +1969,6 @@ Veuillez redémarrer l’application pour appliquer toutes les modifications.</s
     <string name="play_store_welcome_intro">Cette édition utilise le moteur de lecture mpv et reçoit ses mises à jour via Google Play.</string>
     <string name="play_store_welcome_github_title">Édition complète sur GitHub</string>
     <string name="play_store_welcome_github_description">Découvrez l’édition open source distincte avec des outils de streaming supplémentaires.</string>
-    <string name="play_store_welcome_telegram_title">Rejoignez notre groupe Telegram</string>
-    <string name="play_store_welcome_telegram_description">Obtenez de l’aide, partagez vos avis et suivez les nouveautés de HEiXA PLAY.</string>
     <string name="play_store_welcome_continue">Continuer vers HEiXA PLAY</string>
   <string name="storage_permission_needed_title">Accès au stockage requis</string>
   <string name="storage_permission_needed_desc">Accordez l\'accès au stockage pour parcourir et lire vos médias.</string>

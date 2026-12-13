@@ -210,7 +210,7 @@ fun UpdateSheet(
 }
 
 private fun releaseVersion(release: Release): String =
-  if (release.isCiBuild) release.name.removePrefix("mpvRx ") else release.tagName.removePrefix("v")
+  if (release.isCiBuild) release.name.removePrefix("HEiXA PLAY ") else release.tagName.removePrefix("v")
 
 @Composable
 private fun VersionTransitionRow(

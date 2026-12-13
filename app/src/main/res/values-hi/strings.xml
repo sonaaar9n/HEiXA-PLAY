@@ -1885,8 +1885,6 @@
     <string name="play_store_welcome_intro">यह संस्करण mpv प्लेबैक इंजन का उपयोग करता है और Google Play से अपडेट पाता है।</string>
     <string name="play_store_welcome_github_title">GitHub पर पूर्ण संस्करण</string>
     <string name="play_store_welcome_github_description">अतिरिक्त स्ट्रीमिंग टूल वाला अलग ओपन-सोर्स संस्करण देखें।</string>
-    <string name="play_store_welcome_telegram_title">हमारे Telegram ग्रुप से जुड़ें</string>
-    <string name="play_store_welcome_telegram_description">मदद पाएं, फ़ीडबैक साझा करें और HEiXA PLAY में नया क्या है जानें।</string>
     <string name="play_store_welcome_continue">HEiXA PLAY पर जारी रखें</string>
   <string name="storage_permission_needed_title">स्टोरेज एक्सेस चाहिए</string>
   <string name="storage_permission_needed_desc">मीडिया ब्राउज़ और प्ले करने के लिए स्टोरेज एक्सेस दें।</string>

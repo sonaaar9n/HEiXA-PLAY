@@ -1993,8 +1993,6 @@
     <string name="play_store_welcome_intro">Эта версия использует движок воспроизведения mpv и получает обновления через Google Play.</string>
     <string name="play_store_welcome_github_title">Полная версия на GitHub</string>
     <string name="play_store_welcome_github_description">Откройте для себя отдельную версию с открытым кодом и дополнительными инструментами для стриминга.</string>
-    <string name="play_store_welcome_telegram_title">Присоединяйтесь к нашей группе в Telegram</string>
-    <string name="play_store_welcome_telegram_description">Получайте помощь, делитесь отзывами и следите за новинками HEiXA PLAY.</string>
     <string name="play_store_welcome_continue">Перейти в HEiXA PLAY</string>
   <string name="storage_permission_needed_title">Нужен доступ к хранилищу</string>
   <string name="storage_permission_needed_desc">Предоставьте доступ к хранилищу, чтобы просматривать и воспроизводить медиа.</string>
