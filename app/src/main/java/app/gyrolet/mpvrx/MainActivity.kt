@@ -96,6 +96,8 @@ import app.gyrolet.mpvrx.ui.player.playerSheetBackdrop
 import app.gyrolet.mpvrx.ui.player.playerSheetMiniPlacement
 import app.gyrolet.mpvrx.ui.player.rememberInAppMusicSheetState
 import app.gyrolet.mpvrx.ui.remote.RemotePairingPrompt
+import app.gyrolet.mpvrx.ui.splash.HeixaLaunchAnimation
+import app.gyrolet.mpvrx.ui.splash.HeixaLaunchState
 import app.gyrolet.mpvrx.ui.theme.AppMotion
 import app.gyrolet.mpvrx.utils.enableEdgeToEdgeCompat
 import app.gyrolet.mpvrx.ui.theme.AppWallpaperHost
@@ -186,10 +188,22 @@ open class MainActivity : AppCompatActivity() {
     startForResultOrToast(intent, requestCode) { target -> super.startActivityForResult(target, requestCode, options) }
 
   override fun onCreate(savedInstanceState: Bundle?) {
-    // Match REX Player's splash handoff: use only Android's system SplashScreen and hand
-    // directly into the real UI. Do not draw a second Compose logo/title layer afterwards.
+    // The system splash shows the HEiXA wordmark; the Compose launch animation below continues from
+    // exactly that frame (same position and size) once per cold start.
     installSplashScreen()
     super.onCreate(savedInstanceState)
+    val animationsOn =
+      android.provider.Settings.Global.getFloat(
+        contentResolver,
+        android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,
+        1f,
+      ) > 0f
+    val playLaunchAnimation =
+      savedInstanceState == null &&
+        !HeixaLaunchState.played &&
+        animationsOn &&
+        !intent.getBooleanExtra("open_update_sheet", false)
+    HeixaLaunchState.played = true
     openUpdateSheet = intent.getBooleanExtra("open_update_sheet", false)
     intent.removeExtra("open_update_sheet")
 
@@ -679,6 +693,11 @@ open class MainActivity : AppCompatActivity() {
         if (onboardingCompleted && showWelcomeAfterSetup && typedBackstack.lastOrNull() == MainScreen) {
           PlayStoreWelcomeDialog(onDismiss = { showWelcomeAfterSetup = false })
         }
+      }
+
+      var showLaunchAnimation by remember { mutableStateOf(playLaunchAnimation) }
+      if (showLaunchAnimation) {
+        HeixaLaunchAnimation(onFinished = { showLaunchAnimation = false })
       }
 
       // One call site preserves sheet state across loading, selection, errors and completion.
