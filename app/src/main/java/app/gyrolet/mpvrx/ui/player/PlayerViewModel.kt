@@ -2313,6 +2313,29 @@ class PlayerViewModel(
     return true
   }
 
+  /**
+   * Steps through the audio player's looks: artwork, then every visualizer style in order, then back to
+   * artwork. Used by the sparkle button; long-pressing it still opens the style list.
+   */
+  fun cycleAudioVisualizer(): Boolean {
+    if (!audioVisualizerToggleDebouncer.tryConsume()) return false
+    val styles = app.gyrolet.mpvrx.preferences.AudioVisualizerStyle.entries
+    if (!showVisualizerInAudioPlayer.value) {
+      audioPreferences.audioVisualizerStyle.set(styles.first())
+      showVisualizerInAudioPlayer.value = true
+      audioPreferences.showAudioVisualizer.set(true)
+    } else {
+      val index = styles.indexOf(audioPreferences.audioVisualizerStyle.get())
+      if (index < 0 || index >= styles.lastIndex) {
+        showVisualizerInAudioPlayer.value = false
+        audioPreferences.showAudioVisualizer.set(false)
+      } else {
+        audioPreferences.audioVisualizerStyle.set(styles[index + 1])
+      }
+    }
+    return true
+  }
+
   // Audio state
   val maxVolume =
     (

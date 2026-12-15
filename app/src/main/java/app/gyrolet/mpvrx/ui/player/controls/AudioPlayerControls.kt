@@ -3275,7 +3275,7 @@ fun AudioPlayerControls(
                 height = barHeight,
                 selected = showVisualizer,
                 onClick = {
-                  if (viewModel.toggleAudioVisualizer()) actionHaptics.selection(!showVisualizer)
+                  if (viewModel.cycleAudioVisualizer()) actionHaptics.selection(true)
                 },
                 onLongClick = { onOpenSheet(Sheets.VisualizerStyle) },
                 onLongClickLabel = stringResource(R.string.pref_audio_visualizer_style_title),

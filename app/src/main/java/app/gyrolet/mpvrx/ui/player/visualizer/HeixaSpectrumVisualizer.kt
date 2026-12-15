@@ -2,6 +2,8 @@
 package app.gyrolet.mpvrx.ui.player.visualizer
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -18,6 +20,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -136,6 +139,8 @@ internal fun HeixaSpectrumOverlay(
   @Suppress("UNUSED_VARIABLE")
   val unusedPalette = palette
 
+  val density = LocalDensity.current
+  val topInsetPx = WindowInsets.statusBars.getTop(density).toFloat()
   val textMeasurer = rememberTextMeasurer()
   val labelStyle = remember { TextStyle(fontSize = 8.sp, color = Color(0x99B8C7D9)) }
   val labelLayouts = remember(textMeasurer) { BAND_LABELS.map { textMeasurer.measure(text = it, style = labelStyle) } }
@@ -159,12 +164,12 @@ internal fun HeixaSpectrumOverlay(
 
         // --- Bass level: only the live low-end energy, no stereo information. ---
         val bass =
-          (features.scaledSubBass() * 0.5f + features.scaledBass() * 0.5f)
+          ((features.scaledSubBass() * 0.55f + features.scaledBass() * 0.45f) * 1.7f)
             .coerceIn(0f, 1f)
-            .pow(0.8f)
-        val kick = features.scaledBeat().coerceIn(0f, 1f) * 0.9f
-        val bassTarget = max(bass, kick)
-        clock[1] += (bassTarget - clock[1]) * (if (bassTarget > clock[1]) 0.7f else 0.12f)
+            .pow(0.7f)
+        val kick = features.scaledBeat().coerceIn(0f, 1f)
+        val bassTarget = max(bass, kick * 1.1f).coerceIn(0f, 1.15f)
+        clock[1] += (bassTarget - clock[1]) * (if (bassTarget > clock[1]) 0.8f else 0.1f)
         for (k in 0 until ARCS) {
           val shape = ArcShapes[k]
           val rate = if (clock[1] > arcLevel[k]) shape.attack else shape.release
@@ -228,11 +233,14 @@ internal fun HeixaSpectrumOverlay(
     val h = size.height
     if (w <= 0f || h <= 0f) return@Canvas
 
-    val headerH = 18.dp.toPx()
-    val bottom = h
-    val specTop = headerH + 6.dp.toPx()
+    // The visualizer sits edge-to-edge behind the status bar and the "Now playing" bar, so the
+    // drawing area starts below them. Frequency labels run along the bottom as an x axis.
+    val axisH = 16.dp.toPx()
+    val specTop = (topInsetPx + 52.dp.toPx()).coerceAtMost(h * 0.45f)
+    val bottom = h - axisH
     val specH = bottom - specTop
     val seconds = clock[0]
+    val level = clock[1].coerceIn(0f, 1.15f)
 
     // Background
     drawRect(brush = Brush.verticalGradient(listOf(BackgroundTop, BackgroundBottom)), size = Size(w, h))
@@ -240,46 +248,26 @@ internal fun HeixaSpectrumOverlay(
     // Band separators
     for (e in 1 until BAND_EDGES.size - 1) {
       val x = BAND_EDGES[e] * w
-      drawLine(Color(0x14FFFFFF), Offset(x, headerH), Offset(x, bottom), strokeWidth = 1f)
+      drawLine(Color(0x14FFFFFF), Offset(x, specTop), Offset(x, bottom), strokeWidth = 1f)
     }
 
-    // --- Bass field: goniometer-style dotted arcs, teal, driven only by the bass level. ---
+    // Goniometer frame (static, behind everything): semicircle outline and 45 degree guides.
     val cx = w / 2f
-    val baseY = bottom - 3.dp.toPx()
-    val radius = min(w * 0.46f, (baseY - headerH) * 0.98f)
-    val outline = Stroke(width = 1.dp.toPx())
+    val baseY = bottom
+    val radius = min(w * 0.5f, (baseY - specTop) * 1.0f)
+    val frameAlpha = 0.16f + 0.22f * level.coerceAtMost(1f)
     drawArc(
-      color = BassTeal.copy(alpha = 0.16f),
+      color = BassTeal.copy(alpha = frameAlpha),
       startAngle = 180f,
       sweepAngle = 180f,
       useCenter = false,
       topLeft = Offset(cx - radius, baseY - radius),
       size = Size(radius * 2f, radius * 2f),
-      style = outline,
+      style = Stroke(width = 1.dp.toPx()),
     )
     val diagonal = radius * 0.7071f
-    drawLine(BassTeal.copy(alpha = 0.14f), Offset(cx, baseY), Offset(cx - diagonal, baseY - diagonal), strokeWidth = 1.dp.toPx())
-    drawLine(BassTeal.copy(alpha = 0.14f), Offset(cx, baseY), Offset(cx + diagonal, baseY - diagonal), strokeWidth = 1.dp.toPx())
-
-    val dotRadius = 0.9.dp.toPx()
-    for (k in 0 until ARCS) {
-      val shape = ArcShapes[k]
-      val level = 0.14f + 0.86f * arcLevel[k]
-      val morph = 1f + 0.12f * sin(seconds * 0.5f + shape.phase)
-      val rx = radius * shape.width * level * morph
-      val ry = radius * shape.height * level * (2f - morph)
-      val sway = 0.07f * sin(seconds * 0.4f + shape.phase * 1.7f)
-      val gamma = shape.gamma + 0.18f * sin(seconds * 0.7f + shape.phase)
-      val alpha = (0.18f + 0.62f * arcLevel[k]) * (0.55f + 0.45f * shape.width)
-      val color = BassTeal.copy(alpha = alpha.coerceIn(0f, 1f))
-      for (d in 0 until DOTS_PER_ARC) {
-        val u = (d / (DOTS_PER_ARC - 1f) - 0.5f) * PI.toFloat()
-        val lift = cos(u).coerceAtLeast(0f).pow(gamma)
-        drawCircle(color, dotRadius, Offset(cx + rx * sin(u + sway), baseY - ry * lift))
-      }
-    }
-    // Baseline marker
-    drawRect(BassTeal, Offset(cx - 3.dp.toPx(), baseY - 1.dp.toPx()), Size(6.dp.toPx(), 4.dp.toPx()))
+    drawLine(BassTeal.copy(alpha = frameAlpha), Offset(cx, baseY), Offset(cx - diagonal, baseY - diagonal), strokeWidth = 1.dp.toPx())
+    drawLine(BassTeal.copy(alpha = frameAlpha), Offset(cx, baseY), Offset(cx + diagonal, baseY - diagonal), strokeWidth = 1.dp.toPx())
 
     // --- Red peak markers ---
     val stepX = w / (COLUMNS - 1f)
@@ -287,18 +275,18 @@ internal fun HeixaSpectrumOverlay(
       val a = lineAlpha[i]
       if (a < 0.05f) continue
       val x = i * stepX
-      drawLine(PeakRed.copy(alpha = (a * 0.2f).coerceIn(0f, 1f)), Offset(x, headerH), Offset(x, bottom), strokeWidth = 5.dp.toPx())
-      drawLine(PeakRed.copy(alpha = (a * 0.85f).coerceIn(0f, 1f)), Offset(x, headerH), Offset(x, bottom), strokeWidth = 1.3.dp.toPx())
+      drawLine(PeakRed.copy(alpha = (a * 0.2f).coerceIn(0f, 1f)), Offset(x, specTop), Offset(x, bottom), strokeWidth = 5.dp.toPx())
+      drawLine(PeakRed.copy(alpha = (a * 0.85f).coerceIn(0f, 1f)), Offset(x, specTop), Offset(x, bottom), strokeWidth = 1.3.dp.toPx())
     }
 
     // --- Melody spectrum: smooth curve, hue-shifting fill, bright outline. ---
     val line = Path()
     var prevX = 0f
-    var prevY = bottom - shown[0] * specH * 0.92f
+    var prevY = bottom - shown[0] * specH * 0.95f
     line.moveTo(prevX, prevY)
     for (i in 1 until COLUMNS) {
       val x = i * stepX
-      val y = bottom - shown[i] * specH * 0.92f
+      val y = bottom - shown[i] * specH * 0.95f
       line.quadraticTo(prevX, prevY, (prevX + x) / 2f, (prevY + y) / 2f)
       prevX = x
       prevY = y
@@ -312,8 +300,7 @@ internal fun HeixaSpectrumOverlay(
     fill.close()
 
     val hueBase = (seconds * 18f + features.centroid * 120f) % 360f
-    val hues =
-      List(6) { n -> Color.hsv((hueBase + n * 14f) % 360f, 0.62f, 1f, 0.62f) }
+    val hues = List(6) { n -> Color.hsv((hueBase + n * 14f) % 360f, 0.62f, 1f, 0.62f) }
     drawPath(fill, Brush.horizontalGradient(hues, startX = 0f, endX = w))
     drawRect(
       brush = Brush.verticalGradient(listOf(Color.Transparent, BackgroundBottom.copy(alpha = 0.7f)), startY = specTop, endY = bottom),
@@ -330,7 +317,7 @@ internal fun HeixaSpectrumOverlay(
     val hold = Path()
     for (i in 0 until COLUMNS) {
       val x = i * stepX
-      val y = bottom - peakHold[i] * specH * 0.92f
+      val y = bottom - peakHold[i] * specH * 0.95f
       if (i == 0) hold.moveTo(x, y) else hold.lineTo(x, y)
     }
     drawPath(hold, Color.White.copy(alpha = 0.22f), style = Stroke(width = 1.dp.toPx(), join = StrokeJoin.Round))
@@ -343,12 +330,38 @@ internal fun HeixaSpectrumOverlay(
       drawCircle(Color(0x88C8D6E6), 3.dp.toPx(), Offset(x, nodeY), style = Stroke(width = 1.dp.toPx()))
     }
 
-    // Band labels
-    drawRect(Color(0x66080D14), Offset.Zero, Size(w, headerH))
+    // --- Bass field, in front: dotted teal arcs that surge with the live bass level. ---
+    val glowRadius = 2.6.dp.toPx()
+    val dotRadius = 1.25.dp.toPx()
+    for (k in 0 until ARCS) {
+      val shape = ArcShapes[k]
+      val arc = arcLevel[k].coerceIn(0f, 1.15f)
+      val grown = 0.2f + 0.9f * arc
+      val morph = 1f + 0.12f * sin(seconds * 0.5f + shape.phase)
+      val rx = radius * shape.width * grown * morph
+      val ry = radius * shape.height * grown * (2f - morph)
+      val gamma = shape.gamma + 0.18f * sin(seconds * 0.7f + shape.phase)
+      val sway = 0.07f * sin(seconds * 0.4f + shape.phase * 1.7f)
+      val strength = (0.3f + 0.7f * arc.coerceAtMost(1f)) * (0.6f + 0.4f * shape.width)
+      val color = BassTeal.copy(alpha = strength.coerceIn(0f, 1f))
+      val glow = BassTeal.copy(alpha = (strength * 0.16f).coerceIn(0f, 1f))
+      for (d in 0 until DOTS_PER_ARC) {
+        val u = (d / (DOTS_PER_ARC - 1f) - 0.5f) * PI.toFloat()
+        val lift = cos(u).coerceAtLeast(0f).pow(gamma)
+        val at = Offset(cx + rx * sin(u + sway), baseY - ry * lift)
+        if (arc > 0.35f) drawCircle(glow, glowRadius, at)
+        drawCircle(color, dotRadius, at)
+      }
+    }
+    // Baseline marker
+    drawRect(BassTeal, Offset(cx - 3.dp.toPx(), baseY - 2.dp.toPx()), Size(6.dp.toPx(), 4.dp.toPx()))
+
+    // Frequency axis labels along the bottom
+    drawRect(Color(0x99080D14), Offset(0f, bottom), Size(w, axisH))
     for (n in BAND_LABELS.indices) {
       val layout = labelLayouts[n]
       val centre = (BAND_EDGES[n] + BAND_EDGES[n + 1]) / 2f * w
-      drawText(layout, topLeft = Offset(centre - layout.size.width / 2f, (headerH - layout.size.height) / 2f))
+      drawText(layout, topLeft = Offset(centre - layout.size.width / 2f, bottom + (axisH - layout.size.height) / 2f))
     }
   }
 }
