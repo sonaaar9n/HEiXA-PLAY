@@ -13,7 +13,30 @@ HEiXA PLAY is a modified version of [mpvRx](https://github.com/Riteshp2001/mpvRx
 
 These notes are written in plain English and focus on what changed for real use.
 
-## 3.3.0 — Resonance
+## 3.3.0 — HEiXA PLAY
+
+**Release date:** December 14, 2026 · First HEiXA PLAY release · [Source code](https://github.com/sonaaar9n/HEiXA-PLAY)
+
+HEiXA PLAY is built on **mpvRx 3.3.0** by Riteshp2001 and contributors (AGPL-3.0), so everything from that release is included. This release adds the HEiXA PLAY identity and its own update channel.
+
+### What is new in HEiXA PLAY
+
+- **New identity.** HEiXA PLAY name, launcher icon, Android TV banner and README, with the metallic HEiXA wordmark.
+- **Launch animation.** A dot-matrix ripple and a shine sweep across the wordmark when the app starts. Tap to skip; it is skipped when system animations are off.
+- **HEiXA Spectrum (2D) visualizer.** A new music-player visualizer style (long-press the visualizer, or Settings → Audio → Visualizer style). Dotted teal arcs swell with the live bass, while a log-frequency equalizer spectrum with a hue-shifting fill, a bright outline and red peak markers follows the melody.
+- **Icon picker.** All launcher icon styles now use the HEiXA logo.
+- **Own update channel.** *Check for updates* in About reads HEiXA PLAY releases from this repository. Releases are signed with the HEiXA PLAY key.
+- **Own package ID** (`com.hexa.play`). It installs as a separate app from mpvRx, so settings are not carried over. Uninstall older HEiXA PLAY test builds first.
+- **Hall of Fame.** Shows the HEiXA PLAY developer first, then the original mpvRx developers. Original credits are unchanged.
+- **Privacy policy** now lives in this repository ([PRIVACY.md](https://github.com/sonaaar9n/HEiXA-PLAY/blob/master/PRIVACY.md)).
+- **Clean-up.** Telegram link and upstream donation details removed; clips are saved to `Movies/HEiXA PLAY/Clips`.
+
+Thanks to Riteshp2001, MarlboroAdvance, SunnyVishnu3 and every mpvRx contributor whose work this builds on.
+
+---
+
+## mpvRx 3.3.0 — Resonance (upstream release notes)
+
 
 **Release date:** December 5, 2026 · [Compare every change since 3.2.0 →](https://github.com/Riteshp2001/mpvRx/compare/v3.2.0...v3.3.0)
 

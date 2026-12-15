@@ -149,6 +149,7 @@ enum class AudioVisualizerStyle(
   Galaxy(R.string.pref_audio_visualizer_style_galaxy),
   Cuboid(R.string.pref_audio_visualizer_style_cuboid),
   Particle(R.string.pref_audio_visualizer_style_particle),
+  Spectrum(R.string.pref_audio_visualizer_style_spectrum),
 }
 
 enum class AudioOutput(

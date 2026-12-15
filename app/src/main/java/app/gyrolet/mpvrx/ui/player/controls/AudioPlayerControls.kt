@@ -219,6 +219,7 @@ import app.gyrolet.mpvrx.ui.player.visualizer.AudioSpectrumAnalyzer
 import app.gyrolet.mpvrx.ui.player.visualizer.BlobOverlay
 import app.gyrolet.mpvrx.ui.player.visualizer.CuboidOverlay
 import app.gyrolet.mpvrx.ui.player.visualizer.GalaxyOverlay
+import app.gyrolet.mpvrx.ui.player.visualizer.HeixaSpectrumOverlay
 import app.gyrolet.mpvrx.ui.player.visualizer.MpvPcmCapture
 import app.gyrolet.mpvrx.ui.player.visualizer.ParticleOverlay
 import app.gyrolet.mpvrx.ui.player.visualizer.VisualizerPalette
@@ -782,6 +783,13 @@ private fun AudioVisualizerViewport(
         )
       AudioVisualizerStyle.Particle ->
         ParticleOverlay(
+          palette = palette,
+          isSheetOpen = isSheetOpen,
+          features = features,
+          modifier = rendererModifier,
+        )
+      AudioVisualizerStyle.Spectrum ->
+        HeixaSpectrumOverlay(
           palette = palette,
           isSheetOpen = isSheetOpen,
           features = features,
