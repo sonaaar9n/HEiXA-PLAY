@@ -32,6 +32,18 @@ class AudioFeatures {
 
   @Volatile var beat: Float = 0f
 
+  /**
+   * Share (0..1) of this capture's power that sits in 30..260 Hz (kick, 808, bassline). A capture is
+   * peak-normalised, so only this loudness-independent ratio tells a real low end from a quiet intro.
+   */
+  @Volatile var lowShare: Float = 0f
+
+  /** Within the 30..260 Hz region, the share below 70 Hz: high for an 808 or kick, low for a bassline. */
+  @Volatile var subShare: Float = 0f
+
+  /** Counts captures whose [lowShare] has been measured, so a reader can act once per capture. */
+  @Volatile var lowSeq: Int = 0
+
   @Volatile var spectralFlux: Float = 0f
 
   @Volatile var centroid: Float = 0.35f
@@ -148,6 +160,8 @@ class AudioFeatures {
     highMid = 0f
     treble = 0f
     beat = 0f
+    lowShare = 0f
+    subShare = 0f
     spectralFlux = 0f
     centroid = 0.35f
     voice = 0f

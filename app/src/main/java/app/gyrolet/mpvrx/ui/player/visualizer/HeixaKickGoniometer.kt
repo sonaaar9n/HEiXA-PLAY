@@ -14,7 +14,6 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.sin
-import kotlin.math.sqrt
 import kotlin.random.Random
 
 /**
@@ -38,7 +37,6 @@ internal class HeixaKickGoniometer {
   private val lengthMin = 0.12f
   private val lengthMax = 1.00f
   private val apexFade = 0.35f
-  private val thresholdStd = 1.0f
   private val kickCooldownMs = 150L
 
   private class Arc {
@@ -80,7 +78,6 @@ internal class HeixaKickGoniometer {
   private var env = 0f
 
   // 808 (sustained sub-bass) state
-  private var slowE = 0f
   private var sub808 = 0f
   private var lean = 0f
   private var leanTarget = 0f
@@ -90,14 +87,12 @@ internal class HeixaKickGoniometer {
   private var slowFrames = 0
   private var frameCount = 0
 
-  // kick detector state
-  private val hist = FloatArray(24)
-  private var histPos = 0
-  private var histFill = 0
-  private var prevE = 0f
+  // low-end detector state
+  private var lastSeq = -1
+  private var gateRun = 0
+  private var prevShare = 0f
+  private var heldTarget = 0f
   private var lastKickMs = 0L
-  private var lastCapture = 0L
-  private var prevBeat = 0f
 
   private val a1 = 0.8191725134f
   private val a2 = 0.6710436067f
@@ -184,44 +179,45 @@ internal class HeixaKickGoniometer {
     layoutTargets(snap = false)
   }
 
-  /** Adaptive-threshold kick detector, fed once per new audio capture. */
+  /**
+   * Tells a kick, an 808 and a bassline apart from the low-end share of each capture.
+   *
+   * Captures are peak-normalised, so loudness says nothing; the share of power in 30..260 Hz does:
+   * vocals, guitars, pads and hats keep it low, and a quiet intro or outro never reaches it. A real
+   * kick/808/bassline pushes it high. The gate is stricter while a voice is present.
+   *  - kick: the share jumps up (a rising edge) -> one punch;
+   *  - 808 / bassline: the share stays high for 3+ captures (150 ms+) -> the sustained arcs hold on.
+   */
   private fun detect(features: AudioFeatures, nowMs: Long) {
-    val capture = features.lastCaptureNanos
-    val beat = features.beat
-    var kick = false
-    var strength = 0.8f
-
-    if (capture != lastCapture) {
-      lastCapture = capture
-      val e = features.subBass * 0.5f + features.bass * 0.5f
-      var mean = 0f
-      for (i in 0 until histFill) mean += hist[i]
-      mean /= max(histFill, 1)
-      var varr = 0f
-      for (i in 0 until histFill) {
-        val d = hist[i] - mean
-        varr += d * d
-      }
-      val std = sqrt(varr / max(histFill, 1))
-      kick =
-        histFill >= 8 && e > 0.08f && e > mean + thresholdStd * std && e > mean * 1.25f && e > prevE * 1.05f
-      if (kick) strength = ((e / max(mean, 0.02f)) / 2.5f).coerceIn(0.5f, 1f)
-      hist[histPos] = e
-      histPos = (histPos + 1) % hist.size
-      if (histFill < hist.size) histFill++
-      prevE = e
+    val live = features.hasRecentCapture(300_000_000L)
+    if (!live) {
+      gateRun = 0
+      heldTarget = 0f
+      prevShare = 0f
+      return
     }
-    // The analyzer's own beat pulse is a second opinion, used on its rising edge only.
-    if (!kick && beat > 0.7f && prevBeat <= 0.7f) {
-      kick = true
-      strength = beat.coerceIn(0.5f, 1f)
-    }
-    prevBeat = beat
+    val seq = features.lowSeq
+    if (seq == lastSeq) return
+    lastSeq = seq
 
-    if (kick && nowMs - lastKickMs > kickCooldownMs) {
+    val share = features.lowShare
+    val sub = features.subShare
+    val voiced = features.voice > 0.5f
+    val gateAt = if (voiced) GATE_VOICED else GATE_CLEAN
+    // A bassline sitting mostly at 100..260 Hz overlaps a voice, so under a voice it must be a sub-heavy hit.
+    val gate = share > gateAt && !(voiced && sub < 0.35f)
+
+    gateRun = if (gate) gateRun + 1 else 0
+    val rising = gate && (prevShare < gateAt - 0.12f || share - prevShare > 0.22f)
+    prevShare = share
+
+    if (rising && nowMs - lastKickMs > kickCooldownMs) {
       lastKickMs = nowMs
-      triggerKick(strength)
+      triggerKick(((share - gateAt) / (1f - gateAt) * 0.6f + 0.5f).coerceIn(0.5f, 1f))
     }
+
+    heldTarget =
+      if (gate && gateRun >= 3) (0.35f + 0.65f * ((share - gateAt) / (1f - gateAt))).coerceIn(0f, 1f) else 0f
   }
 
   /** Advance the animation by [dt] seconds. Call once per frame. */
@@ -229,10 +225,8 @@ internal class HeixaKickGoniometer {
     detect(features, nowMs)
     env *= exp(-dt / (releaseSec * 1.2f))
 
-    // 808: sub-bass followed slowly, so a held note shows and a short kick barely does.
-    val rawLow = features.subBass * 0.7f + features.bass * 0.3f
-    slowE += (rawLow - slowE) * (1f - exp(-dt / 0.18f))
-    val held = ((slowE - 0.28f) / 0.5f).coerceIn(0f, 1f)
+    // Sustained 808 / bassline level: rises quickly once held, falls slowly.
+    val held = heldTarget
     sub808 += (held - sub808) * (1f - exp(-dt / (if (held > sub808) 0.07f else 0.32f)))
     val high = held > 0.35f
     if (high && !wasHigh && nowMs - lastOnsetMs > 220L) {
@@ -359,6 +353,8 @@ internal class HeixaKickGoniometer {
   }
 
   private companion object {
+    const val GATE_CLEAN = 0.55f
+    const val GATE_VOICED = 0.72f
     val ACCENT = android.graphics.Color.rgb(40, 215, 225)
   }
 }

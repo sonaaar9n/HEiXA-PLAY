@@ -166,6 +166,9 @@ class AudioSpectrumAnalyzer(
     var trebleCount = 0
 
     var weightedFreqSum = 0f
+    var totalPower = 0f
+    var lowPower = 0f
+    var subPower = 0f
     var magSum = 0f
     var spectralFlux = 0f
 
@@ -188,6 +191,15 @@ class AudioSpectrumAnalyzer(
       val rawMag = hypot(real, imaginary) / 128f
 
       spectrumData[k] = rawMag
+
+      // Loudness-independent low-end share: captures are peak-normalised, so ratios are what is reliable.
+      val power = rawMag * rawMag
+      totalPower += power
+      val hz = k * binHz
+      if (hz in 30f..260f) {
+        lowPower += power
+        if (hz < 70f) subPower += power
+      }
 
       // Spectral flux (positive difference from previous frame)
       val diff = rawMag - prevSpectrum[k]
@@ -264,6 +276,10 @@ class AudioSpectrumAnalyzer(
     for (i in spectrumData.indices) {
       spectrumData[i] = (spectrumData[i] * agcScale).coerceIn(0f, 1f)
     }
+
+    features.lowShare = if (totalPower > 1e-6f) (lowPower / totalPower).coerceIn(0f, 1f) else 0f
+    features.subShare = if (lowPower > 1e-6f) (subPower / lowPower).coerceIn(0f, 1f) else 0f
+    features.lowSeq = features.lowSeq + 1
 
     features.spectrum = spectrumData
     features.logSpectrum = logSpectrumData
