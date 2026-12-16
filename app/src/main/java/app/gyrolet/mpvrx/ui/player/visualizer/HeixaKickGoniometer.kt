@@ -42,6 +42,7 @@ internal class HeixaKickGoniometer {
   private val kickCooldownMs = 150L
 
   private class Arc {
+    var sustained = false // 808 arc: follows the held sub-bass instead of kicks
     var lo = -0.6f
     var hi = 0.6f
     var tLo = -0.6f
@@ -77,6 +78,15 @@ internal class HeixaKickGoniometer {
   private var curDots = maxDots
 
   private var env = 0f
+
+  // 808 (sustained sub-bass) state
+  private var slowE = 0f
+  private var sub808 = 0f
+  private var lean = 0f
+  private var leanTarget = 0f
+  private var side = 1f
+  private var lastOnsetMs = 0L
+  private var wasHigh = false
   private var slowFrames = 0
   private var frameCount = 0
 
@@ -130,6 +140,13 @@ internal class HeixaKickGoniometer {
           release = releaseSec * (0.55f + Random.nextFloat() * 0.9f)
         }
       }
+    for ((i, a) in arcs.withIndex()) {
+      if (i % 10 < 3) { // 30% of the arcs are the 808 group
+        a.sustained = true
+        a.attack = 0.05f + Random.nextFloat() * 0.05f
+        a.release = 0.30f + Random.nextFloat() * 0.25f
+      }
+    }
     layoutTargets(snap = true)
   }
 
@@ -212,6 +229,21 @@ internal class HeixaKickGoniometer {
     detect(features, nowMs)
     env *= exp(-dt / (releaseSec * 1.2f))
 
+    // 808: sub-bass followed slowly, so a held note shows and a short kick barely does.
+    val rawLow = features.subBass * 0.7f + features.bass * 0.3f
+    slowE += (rawLow - slowE) * (1f - exp(-dt / 0.18f))
+    val held = ((slowE - 0.28f) / 0.5f).coerceIn(0f, 1f)
+    sub808 += (held - sub808) * (1f - exp(-dt / (if (held > sub808) 0.07f else 0.32f)))
+    val high = held > 0.35f
+    if (high && !wasHigh && nowMs - lastOnsetMs > 220L) {
+      lastOnsetMs = nowMs
+      side = -side // every new 808 note swings to the other side
+    }
+    wasHigh = high
+    val wedgeRad = Math.toRadians(wedgeDeg.toDouble()).toFloat()
+    leanTarget = side * wedgeRad * 0.30f * sub808
+    lean += (leanTarget - lean) * (1f - exp(-dt / 0.16f))
+
     frameCount++
     if (dt > 0.024f) slowFrames++
     if (frameCount >= 60) {
@@ -225,7 +257,8 @@ internal class HeixaKickGoniometer {
 
     val glide = 1f - exp(-dt / 0.12f)
     for (a in arcs) {
-      val goal = restLevel + (1f - restLevel) * (env * a.gain).coerceAtMost(1f)
+      val drive = if (a.sustained) sub808 else env
+      val goal = restLevel + (1f - restLevel) * (drive * a.gain).coerceAtMost(1f)
       a.amp += (goal - a.amp) * (1f - exp(-dt / (if (goal > a.amp) a.attack else a.release)))
       a.lo += (a.tLo - a.lo) * glide
       a.hi += (a.tHi - a.hi) * glide
@@ -245,8 +278,9 @@ internal class HeixaKickGoniometer {
    */
   fun draw(canvas: Canvas, left: Float, right: Float, top: Float, apexY: Float, density: Float) {
     // Idle: draw nothing; fade the whole fan in and out with the kick envelope.
-    val fade = (env / 0.12f).coerceIn(0f, 1f)
-    if (env < 0.004f) return
+    val kickFade = (env / 0.12f).coerceIn(0f, 1f)
+    val subFade = (sub808 / 0.12f).coerceIn(0f, 1f)
+    if (env < 0.004f && sub808 < 0.004f) return
 
     val w = right - left
     val h = apexY - top
@@ -261,8 +295,11 @@ internal class HeixaKickGoniometer {
 
     for (a in arcs) {
       val wig = wiggle * (0.35f + 0.65f * a.amp)
-      val centre = (a.lo + a.hi) / 2f
-      val half = (a.hi - a.lo) / 2f * (0.85f + 0.15f * a.amp)
+      // Spacing follows the level: quiet arcs hug the vertical centre line, loud ones fan out.
+      val spread = 0.4f + 0.6f * a.amp.coerceAtMost(1f)
+      val centre = ((a.lo + a.hi) / 2f + (if (a.sustained) lean else 0f)) * spread
+      val half = (a.hi - a.lo) / 2f * (0.85f + 0.15f * a.amp) * spread
+      val fade = if (a.sustained) subFade else kickFade
       val reach = a.len * a.amp
       val w1 = wig * a.a1
       val w2 = wig * a.a2
