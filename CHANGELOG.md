@@ -23,7 +23,7 @@ HEiXA PLAY is built on **mpvRx 3.3.0** by Riteshp2001 and contributors (AGPL-3.0
 
 - **New identity.** HEiXA PLAY name, launcher icon, Android TV banner and README, with the metallic HEiXA wordmark.
 - **Launch animation.** A dot-matrix ripple and a shine sweep across the wordmark when the app starts. Tap to skip; it is skipped when system animations are off.
-- **HEiXA Spectrum (2D) visualizer.** A new music-player visualizer style. Dotted teal arcs surge with the live bass in front, while a log-frequency equalizer spectrum with a hue-shifting fill, a bright outline and red peak markers follows the melody.
+- **HEiXA Spectrum (2D) visualizer.** A new music-player visualizer style. A kick-driven goniometer of 300 fine dotted teal arcs fans out on every kick in front, while a log-frequency equalizer spectrum with a hue-shifting fill, a bright outline and red peak markers follows the melody.
 - **Sparkle button cycles looks.** Tap it to step through artwork and every visualizer style; long-press for the full style list (also in Settings → Audio → Visualizer style).
 - **Icon picker.** All launcher icon styles now use the HEiXA logo.
 - **Own update channel.** *Check for updates* in About reads HEiXA PLAY releases from this repository. Releases are signed with the HEiXA PLAY key.

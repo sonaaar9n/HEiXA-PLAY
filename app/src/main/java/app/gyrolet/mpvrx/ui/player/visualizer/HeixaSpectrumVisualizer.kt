@@ -26,26 +26,21 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kotlin.math.PI
-import kotlin.math.cos
 import kotlin.math.exp
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
-import kotlin.math.sin
 
 /*
  * HEiXA Spectrum: a 2D visualizer that layers two views, each tied to what it is best at hearing.
  *
- *  - Bass: a field of dotted teal arcs that swell on sub-bass and kick energy. It has no stereo or
- *    left/right logic; it only reads the live bass level, and its colour never changes.
+ *  - Bass: a kick-driven goniometer (see HeixaKickGoniometer): 300 very fine dotted arcs that fan out
+ *    on every kick and fall back smoothly. It has no stereo or left/right logic, and its colour never changes.
  *  - Melody: a log-frequency spectrum with a hue-shifting fill, a bright outline, and red marker lines
  *    on the strongest peaks, in the spirit of an equalizer analyser.
  */
 
 private const val COLUMNS = 160
-private const val ARCS = 16
-private const val DOTS_PER_ARC = 170
 private const val BIN_HZ = 22050f / 512f
 private const val MIN_HZ = 20f
 private const val HZ_SPAN = 1000f // 20 Hz .. 20 kHz
@@ -68,29 +63,6 @@ private val BAND_LABELS = listOf("SUB", "BASS", "LOW MID", "MID", "HIGH MID", "H
 
 /** Band edges on the 20 Hz .. 20 kHz log axis, as fractions of the width. */
 private val BAND_EDGES = floatArrayOf(0f, 0.159f, 0.366f, 0.466f, 0.667f, 0.826f, 1f)
-
-/** Fixed per-arc shape so the arcs nest like a goniometer trace instead of repeating one curve. */
-private class ArcShape(
-  val width: Float,
-  val height: Float,
-  val gamma: Float,
-  val phase: Float,
-  val attack: Float,
-  val release: Float,
-)
-
-private val ArcShapes: List<ArcShape> =
-  List(ARCS) { k ->
-    val t = (k + 1f) / ARCS
-    ArcShape(
-      width = 0.28f + 0.72f * t,
-      height = 0.34f + 0.66f * ((k * 7 % ARCS) + 1f) / ARCS,
-      gamma = 0.55f + 0.95f * ((k * 5 % ARCS) / ARCS.toFloat()),
-      phase = k * 0.61f,
-      attack = 0.35f + 0.5f * ((k * 3 % ARCS) / ARCS.toFloat()),
-      release = 0.035f + 0.085f * ((k * 11 % ARCS) / ARCS.toFloat()),
-    )
-  }
 
 private fun interpolate(
   values: FloatArray,
@@ -149,8 +121,8 @@ internal fun HeixaSpectrumOverlay(
   val shown = remember { FloatArray(COLUMNS) }
   val peakHold = remember { FloatArray(COLUMNS) }
   val lineAlpha = remember { FloatArray(COLUMNS) }
-  val arcLevel = remember { FloatArray(ARCS) }
-  val clock = remember { FloatArray(2) } // [0] seconds, [1] smoothed bass
+  val goniometer = remember { HeixaKickGoniometer() }
+  val clock = remember { FloatArray(1) } // [0] seconds
   var tick by remember { mutableLongStateOf(0L) }
 
   LaunchedEffect(isSheetOpen) {
@@ -162,19 +134,8 @@ internal fun HeixaSpectrumOverlay(
         last = now
         clock[0] += dt
 
-        // --- Bass level: only the live low-end energy, no stereo information. ---
-        val bass =
-          ((features.scaledSubBass() * 0.55f + features.scaledBass() * 0.45f) * 1.7f)
-            .coerceIn(0f, 1f)
-            .pow(0.7f)
-        val kick = features.scaledBeat().coerceIn(0f, 1f)
-        val bassTarget = max(bass, kick * 1.1f).coerceIn(0f, 1.15f)
-        clock[1] += (bassTarget - clock[1]) * (if (bassTarget > clock[1]) 0.8f else 0.1f)
-        for (k in 0 until ARCS) {
-          val shape = ArcShapes[k]
-          val rate = if (clock[1] > arcLevel[k]) shape.attack else shape.release
-          arcLevel[k] += (clock[1] - arcLevel[k]) * rate
-        }
+        // --- Bass: kick-driven goniometer (detector + animation). ---
+        goniometer.step(dt, features, now / 1_000_000L)
 
         // --- Melody spectrum on a log frequency axis, in dB with a tilt. ---
         val log = features.logSpectrum
@@ -240,7 +201,6 @@ internal fun HeixaSpectrumOverlay(
     val bottom = h - axisH
     val specH = bottom - specTop
     val seconds = clock[0]
-    val level = clock[1].coerceIn(0f, 1.15f)
 
     // Background
     drawRect(brush = Brush.verticalGradient(listOf(BackgroundTop, BackgroundBottom)), size = Size(w, h))
@@ -254,8 +214,8 @@ internal fun HeixaSpectrumOverlay(
     // Goniometer frame (static, behind everything): semicircle outline and 45 degree guides.
     val cx = w / 2f
     val baseY = bottom
-    val radius = min(w * 0.5f, (baseY - specTop) * 1.0f)
-    val frameAlpha = 0.16f + 0.22f * level.coerceAtMost(1f)
+    val radius = min((baseY - specTop) * 0.98f, w * 0.69f)
+    val frameAlpha = 0.27f
     drawArc(
       color = BassTeal.copy(alpha = frameAlpha),
       startAngle = 180f,
@@ -265,6 +225,17 @@ internal fun HeixaSpectrumOverlay(
       size = Size(radius * 2f, radius * 2f),
       style = Stroke(width = 1.dp.toPx()),
     )
+    val inner = radius * 0.5f
+    drawArc(
+      color = BassTeal.copy(alpha = 0.13f),
+      startAngle = 180f,
+      sweepAngle = 180f,
+      useCenter = false,
+      topLeft = Offset(cx - inner, baseY - inner),
+      size = Size(inner * 2f, inner * 2f),
+      style = Stroke(width = 1.dp.toPx()),
+    )
+    drawLine(BassTeal.copy(alpha = 0.13f), Offset(cx, baseY), Offset(cx, baseY - radius), strokeWidth = 1.dp.toPx())
     val diagonal = radius * 0.7071f
     drawLine(BassTeal.copy(alpha = frameAlpha), Offset(cx, baseY), Offset(cx - diagonal, baseY - diagonal), strokeWidth = 1.dp.toPx())
     drawLine(BassTeal.copy(alpha = frameAlpha), Offset(cx, baseY), Offset(cx + diagonal, baseY - diagonal), strokeWidth = 1.dp.toPx())
@@ -330,31 +301,8 @@ internal fun HeixaSpectrumOverlay(
       drawCircle(Color(0x88C8D6E6), 3.dp.toPx(), Offset(x, nodeY), style = Stroke(width = 1.dp.toPx()))
     }
 
-    // --- Bass field, in front: dotted teal arcs that surge with the live bass level. ---
-    val glowRadius = 2.6.dp.toPx()
-    val dotRadius = 1.25.dp.toPx()
-    for (k in 0 until ARCS) {
-      val shape = ArcShapes[k]
-      val arc = arcLevel[k].coerceIn(0f, 1.15f)
-      val grown = 0.2f + 0.9f * arc
-      val morph = 1f + 0.12f * sin(seconds * 0.5f + shape.phase)
-      val rx = radius * shape.width * grown * morph
-      val ry = radius * shape.height * grown * (2f - morph)
-      val gamma = shape.gamma + 0.18f * sin(seconds * 0.7f + shape.phase)
-      val sway = 0.07f * sin(seconds * 0.4f + shape.phase * 1.7f)
-      val strength = (0.3f + 0.7f * arc.coerceAtMost(1f)) * (0.6f + 0.4f * shape.width)
-      val color = BassTeal.copy(alpha = strength.coerceIn(0f, 1f))
-      val glow = BassTeal.copy(alpha = (strength * 0.16f).coerceIn(0f, 1f))
-      for (d in 0 until DOTS_PER_ARC) {
-        val u = (d / (DOTS_PER_ARC - 1f) - 0.5f) * PI.toFloat()
-        val lift = cos(u).coerceAtLeast(0f).pow(gamma)
-        val at = Offset(cx + rx * sin(u + sway), baseY - ry * lift)
-        if (arc > 0.35f) drawCircle(glow, glowRadius, at)
-        drawCircle(color, dotRadius, at)
-      }
-    }
-    // Baseline marker
-    drawRect(BassTeal, Offset(cx - 3.dp.toPx(), baseY - 2.dp.toPx()), Size(6.dp.toPx(), 4.dp.toPx()))
+    // --- Bass goniometer, in front of the spectrum (additive glow, always on). ---
+    goniometer.draw(drawContext.canvas.nativeCanvas, 0f, w, specTop, baseY, this.density)
 
     // Frequency axis labels along the bottom
     drawRect(Color(0x99080D14), Offset(0f, bottom), Size(w, axisH))
